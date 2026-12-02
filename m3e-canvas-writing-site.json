@@ -1,0 +1,3858 @@
+{
+  "brief": "中文写作辅助网站：通过多轮选择生成写作提示词与文风提示词，流式生成正文，并保存可恢复的创作会话。同一套界面同时给出桌面宽度与手机宽度两种排布，需要做成响应式。",
+  "frame": "phone",
+  "frames": [
+    {
+      "h": 800,
+      "id": "home",
+      "name": "首页",
+      "note": "登录后的总览首页，展示最近会话、待继续创作和快捷入口。",
+      "w": 1280,
+      "x": 5440,
+      "y": 0
+    },
+    {
+      "h": 800,
+      "id": "landing",
+      "name": "落地页",
+      "note": "介绍写作辅助流程，提供登录与注册入口。",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "h": 800,
+      "id": "login",
+      "name": "登录注册",
+      "note": "邮箱与密码认证，登录后进入首页。",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    {
+      "h": 800,
+      "id": "providers",
+      "name": "服务商设置",
+      "note": "管理多个 OpenAI 兼容服务商，API Key 加密保存且只显示后四位。",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    {
+      "h": 800,
+      "id": "works",
+      "name": "作品库",
+      "note": "上传、粘贴、预览和删除参考作品，供创作会话复用。",
+      "w": 1280,
+      "x": 4080,
+      "y": 0
+    },
+    {
+      "h": 800,
+      "id": "projects",
+      "name": "创作会话",
+      "note": "展示草稿、进行中和已定稿会话，可从上次状态继续。",
+      "w": 1280,
+      "x": 0,
+      "y": 880
+    },
+    {
+      "h": 800,
+      "id": "workbench",
+      "length": 1680,
+      "name": "创作工作台",
+      "note": "单列卡片流：输入想法、选择参考作品、挑选灵感方向，并确认文体与篇幅。",
+      "w": 1280,
+      "x": 1360,
+      "y": 880
+    },
+    {
+      "h": 800,
+      "id": "promptReview",
+      "length": 1440,
+      "name": "提示词确认",
+      "note": "展示可编辑的写作提示词和文风提示词，满意后进入正文生成。",
+      "w": 1280,
+      "x": 2720,
+      "y": 880
+    },
+    {
+      "h": 800,
+      "id": "editor",
+      "length": 1320,
+      "name": "正文编辑",
+      "note": "流式生成、编辑正文、查看版本、重新生成、导出与定稿。",
+      "w": 1280,
+      "x": 4080,
+      "y": 880
+    },
+    {
+      "h": 800,
+      "id": "settings",
+      "name": "账户设置",
+      "note": "管理账号资料、默认模型服务商、界面外观、数据导出与账号注销。",
+      "w": 1280,
+      "x": 5440,
+      "y": 880
+    },
+    {
+      "h": 892,
+      "id": "landingMobile",
+      "name": "落地页",
+      "note": "手机竖屏的落地页：标题、两个入口按钮与三张特性卡片单列堆叠。",
+      "w": 412,
+      "x": 0,
+      "y": 3000
+    },
+    {
+      "h": 892,
+      "id": "loginMobile",
+      "name": "登录注册",
+      "note": "手机竖屏的登录表单，输入框与按钮铺满内容宽度。",
+      "w": 412,
+      "x": 500,
+      "y": 3000
+    },
+    {
+      "h": 892,
+      "id": "homeMobile",
+      "name": "首页",
+      "note": "手机竖屏首页：底部导航栏替代左侧导航栏，统计卡片变窄成一行三列。",
+      "w": 412,
+      "x": 1000,
+      "y": 3000
+    },
+    {
+      "h": 892,
+      "id": "worksMobile",
+      "name": "作品库",
+      "note": "手机竖屏作品库：搜索栏铺满宽度，两个上传按钮并排各占一半。",
+      "w": 412,
+      "x": 1500,
+      "y": 3000
+    },
+    {
+      "h": 892,
+      "id": "providersMobile",
+      "name": "服务商设置",
+      "note": "手机竖屏服务商设置：服务商卡片整宽堆叠。",
+      "w": 412,
+      "x": 2000,
+      "y": 3000
+    },
+    {
+      "h": 892,
+      "id": "projectsMobile",
+      "name": "创作会话",
+      "note": "手机竖屏会话列表：筛选标签横向滚动，会话卡片整宽。",
+      "w": 412,
+      "x": 0,
+      "y": 4500
+    },
+    {
+      "h": 892,
+      "id": "workbenchMobile",
+      "length": 1200,
+      "name": "创作工作台",
+      "note": "手机竖屏创作流程：隐藏底部导航保持专注，灵感方向卡片纵向堆叠，页面上下滚动。",
+      "w": 412,
+      "x": 500,
+      "y": 4500
+    },
+    {
+      "h": 892,
+      "id": "promptReviewMobile",
+      "length": 1060,
+      "name": "提示词确认",
+      "note": "手机竖屏提示词确认：核心表达卡片、结构列表、文风卡片依次堆叠。",
+      "w": 412,
+      "x": 1000,
+      "y": 4500
+    },
+    {
+      "h": 892,
+      "id": "editorMobile",
+      "length": 1000,
+      "name": "正文编辑",
+      "note": "手机竖屏正文编辑：状态标签一行，重新生成与导出按钮并排，正文卡片占据剩余高度。",
+      "w": 412,
+      "x": 1500,
+      "y": 4500
+    },
+    {
+      "h": 892,
+      "id": "settingsMobile",
+      "name": "账户设置",
+      "note": "手机竖屏账户设置：桌面的左右两栏在此变为一列，按资料、默认值、数据管理依次排列。",
+      "w": 412,
+      "x": 2000,
+      "y": 4500
+    }
+  ],
+  "groups": [
+    {
+      "axis": "x",
+      "id": "homeRail",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "home",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projects",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "works",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providers",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "homeRailItem",
+          "kind": "navRail",
+          "label": "",
+          "railExpanded": true,
+          "selected": 0,
+          "size2": 800,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 5440,
+      "y": 0
+    },
+    {
+      "axis": "x",
+      "id": "homeBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "icon2": "account_circle",
+          "id": "homeBarItem",
+          "kind": "topAppBar",
+          "label": "工作台",
+          "size": 1060,
+          "variant": "filled"
+        }
+      ],
+      "x": 5660,
+      "y": 0
+    },
+    {
+      "axis": "y",
+      "id": "homeIntro",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "homeTitle",
+          "kind": "text",
+          "label": "下午好，今天要写点什么？",
+          "size": 34,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "homeSub",
+          "kind": "text",
+          "label": "从上次中断的步骤继续，或开始一段新的创作。",
+          "size": 20,
+          "variant": "filled"
+        }
+      ],
+      "x": 5700,
+      "y": 130
+    },
+    {
+      "axis": "x",
+      "id": "homeStats",
+      "items": [
+        {
+          "icon": "pending",
+          "id": "statOngoing",
+          "kind": "card",
+          "label": "进行中",
+          "noImage": true,
+          "size": 320,
+          "size2": 120,
+          "supporting": "3 个会话",
+          "variant": "filled"
+        },
+        {
+          "icon": "edit_note",
+          "id": "statDraft",
+          "kind": "card",
+          "label": "待继续",
+          "noImage": true,
+          "size": 320,
+          "size2": 120,
+          "supporting": "5 个草稿",
+          "variant": "outlined"
+        },
+        {
+          "icon": "library_books",
+          "id": "statWorks",
+          "kind": "card",
+          "label": "作品库",
+          "noImage": true,
+          "size": 320,
+          "size2": 120,
+          "supporting": "18 篇参考",
+          "variant": "outlined"
+        }
+      ],
+      "x": 5700,
+      "y": 245
+    },
+    {
+      "axis": "x",
+      "id": "homeActions",
+      "items": [
+        {
+          "action": {
+            "to": "workbench",
+            "transition": "none"
+          },
+          "icon": "add",
+          "id": "homeNew",
+          "kind": "button",
+          "label": "开始新创作",
+          "size": 220,
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "editor",
+            "transition": "slide"
+          },
+          "icon": "play_arrow",
+          "id": "homeContinue",
+          "kind": "button",
+          "label": "继续雨夜便利店",
+          "size": 260,
+          "variant": "tonal"
+        },
+        {
+          "action": {
+            "to": "works",
+            "transition": "fade"
+          },
+          "icon": "upload_file",
+          "id": "homeWorks",
+          "kind": "button",
+          "label": "管理作品库",
+          "size": 200,
+          "variant": "text"
+        }
+      ],
+      "x": 5700,
+      "y": 410
+    },
+    {
+      "axis": "y",
+      "id": "homeRecent",
+      "items": [
+        {
+          "action": {
+            "to": "editor",
+            "transition": "slide"
+          },
+          "icon": "history",
+          "icon2": "arrow_forward",
+          "id": "homeRecentList",
+          "kind": "listItem",
+          "label": "雨夜便利店",
+          "size": 1000,
+          "supporting": "正文生成 · v1 · 最近编辑 14:32",
+          "variant": "filled"
+        }
+      ],
+      "x": 5700,
+      "y": 540
+    },
+    {
+      "axis": "x",
+      "id": "landingBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "login",
+              "transition": "fade"
+            }
+          },
+          "icon": "edit_note",
+          "icon2": "login",
+          "id": "landingBarItem",
+          "kind": "topAppBar",
+          "label": "墨流 · 写作工作台",
+          "size": 1280,
+          "variant": "filled"
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "axis": "y",
+      "id": "landingHero",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "landingEyebrow",
+          "kind": "text",
+          "label": "从一个念头，到一篇成稿",
+          "size": 20,
+          "variant": "filled"
+        },
+        {
+          "bold": true,
+          "icon": null,
+          "id": "landingTitle",
+          "kind": "text",
+          "label": "让写作有方向，也有你的语气",
+          "size": 48,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "landingSub",
+          "kind": "text",
+          "label": "多轮收敛灵感、结构与文风，随时保存进度。",
+          "size": 22,
+          "variant": "filled"
+        }
+      ],
+      "x": 120,
+      "y": 180
+    },
+    {
+      "axis": "x",
+      "id": "landingActions",
+      "items": [
+        {
+          "action": {
+            "to": "login",
+            "transition": "slide"
+          },
+          "icon": "arrow_forward",
+          "id": "landingRegister",
+          "kind": "button",
+          "label": "免费开始写作",
+          "size": 220,
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "login",
+            "transition": "fade"
+          },
+          "icon": null,
+          "id": "landingLogin",
+          "kind": "button",
+          "label": "已有账号，登录",
+          "size": 220,
+          "variant": "text"
+        }
+      ],
+      "x": 120,
+      "y": 370
+    },
+    {
+      "axis": "x",
+      "id": "landingFeatures",
+      "items": [
+        {
+          "icon": "lightbulb",
+          "id": "featureIdea",
+          "kind": "card",
+          "label": "灵感收敛",
+          "noImage": true,
+          "size": 320,
+          "size2": 190,
+          "supporting": "没有想法也能开始，系统给出差异明显的方向。",
+          "variant": "outlined"
+        },
+        {
+          "icon": "gesture",
+          "id": "featureStyle",
+          "kind": "card",
+          "label": "写出你的语气",
+          "noImage": true,
+          "size": 320,
+          "size2": 190,
+          "supporting": "用自己的作品提炼句法、节奏、用词与修辞。",
+          "variant": "outlined"
+        },
+        {
+          "icon": "history",
+          "id": "featureResume",
+          "kind": "card",
+          "label": "进度自动保存",
+          "noImage": true,
+          "size": 320,
+          "size2": 190,
+          "supporting": "每一步都会保存，关闭页面后继续上次创作。",
+          "variant": "outlined"
+        }
+      ],
+      "x": 120,
+      "y": 500
+    },
+    {
+      "axis": "x",
+      "id": "loginBar",
+      "items": [
+        {
+          "actions": {
+            "icon": {
+              "to": "landing",
+              "transition": "fade"
+            }
+          },
+          "icon": "arrow_back",
+          "id": "loginBarItem",
+          "kind": "topAppBar",
+          "label": "欢迎回来",
+          "size": 1280,
+          "variant": "filled"
+        }
+      ],
+      "x": 1360,
+      "y": 0
+    },
+    {
+      "axis": "y",
+      "id": "loginHeading",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "loginTitle",
+          "kind": "text",
+          "label": "继续你的创作",
+          "size": 36,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "loginSub",
+          "kind": "text",
+          "label": "使用邮箱登录，或创建一个新账号。",
+          "size": 20,
+          "variant": "filled"
+        }
+      ],
+      "x": 1460,
+      "y": 170
+    },
+    {
+      "axis": "y",
+      "id": "loginForm",
+      "items": [
+        {
+          "icon": "mail",
+          "id": "loginEmail",
+          "kind": "textField",
+          "label": "邮箱",
+          "supporting": "name@example.com",
+          "variant": "outlined"
+        },
+        {
+          "icon": "lock",
+          "id": "loginPassword",
+          "kind": "textField",
+          "label": "密码",
+          "supporting": "至少 8 位",
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "home",
+            "transition": "slide"
+          },
+          "icon": "login",
+          "id": "loginSubmit",
+          "kind": "button",
+          "label": "登录",
+          "size": 520,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "loginRegister",
+          "kind": "button",
+          "label": "没有账号？立即注册",
+          "note": "切换到邮箱与密码注册表单。",
+          "size": 520,
+          "variant": "text"
+        }
+      ],
+      "x": 1460,
+      "y": 310
+    },
+    {
+      "axis": "x",
+      "id": "providerRail",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "home",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projects",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "works",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providers",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "providerRailItem",
+          "kind": "navRail",
+          "label": "",
+          "railExpanded": true,
+          "selected": 3,
+          "size2": 800,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 2720,
+      "y": 0
+    },
+    {
+      "axis": "x",
+      "id": "providerBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "providers",
+              "transition": "none"
+            }
+          },
+          "icon": null,
+          "icon2": "add",
+          "id": "providerBarItem",
+          "kind": "topAppBar",
+          "label": "服务商设置",
+          "size": 1060,
+          "variant": "filled"
+        }
+      ],
+      "x": 2940,
+      "y": 0
+    },
+    {
+      "axis": "y",
+      "id": "providerIntro",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "providerTitle",
+          "kind": "text",
+          "label": "连接你的模型",
+          "size": 30,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "providerHelp",
+          "kind": "text",
+          "label": "Key 使用 AES-256-GCM 加密，界面只显示后四位。",
+          "size": 18,
+          "variant": "filled"
+        }
+      ],
+      "x": 2980,
+      "y": 130
+    },
+    {
+      "axis": "x",
+      "id": "providerAdd",
+      "items": [
+        {
+          "icon": "add",
+          "id": "providerAddButton",
+          "kind": "button",
+          "label": "添加服务商",
+          "size": 200,
+          "variant": "filled"
+        }
+      ],
+      "x": 2980,
+      "y": 235
+    },
+    {
+      "axis": "y",
+      "id": "providerList",
+      "items": [
+        {
+          "icon": "key",
+          "id": "providerDeepseek",
+          "kind": "card",
+          "label": "DeepSeek 官方",
+          "noImage": true,
+          "size": 1000,
+          "size2": 130,
+          "supporting": "deepseek-chat · sk-…4f2a · 默认",
+          "variant": "filled"
+        },
+        {
+          "icon": "key",
+          "id": "providerSilicon",
+          "kind": "card",
+          "label": "硅基流动",
+          "noImage": true,
+          "size": 1000,
+          "size2": 130,
+          "supporting": "Qwen/Qwen2.5-7B-Instruct · sk-…91cd",
+          "variant": "outlined"
+        },
+        {
+          "icon": "key",
+          "id": "providerCustom",
+          "kind": "card",
+          "label": "中转站 A",
+          "noImage": true,
+          "size": 1000,
+          "size2": 130,
+          "supporting": "gpt-4o-mini · sk-…77e0",
+          "variant": "outlined"
+        }
+      ],
+      "x": 2980,
+      "y": 330
+    },
+    {
+      "axis": "x",
+      "id": "worksRail",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "home",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projects",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "works",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providers",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "worksRailItem",
+          "kind": "navRail",
+          "label": "",
+          "railExpanded": true,
+          "selected": 2,
+          "size2": 800,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 4080,
+      "y": 0
+    },
+    {
+      "axis": "x",
+      "id": "worksBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "works",
+              "transition": "none"
+            }
+          },
+          "icon": null,
+          "icon2": "upload_file",
+          "id": "worksBarItem",
+          "kind": "topAppBar",
+          "label": "作品库",
+          "size": 1060,
+          "variant": "filled"
+        }
+      ],
+      "x": 4300,
+      "y": 0
+    },
+    {
+      "axis": "y",
+      "id": "worksTools",
+      "items": [
+        {
+          "icon": "search",
+          "icon2": "tune",
+          "id": "worksSearch",
+          "kind": "searchBar",
+          "label": "搜索标题或正文内容",
+          "size": 1000,
+          "variant": "filled"
+        },
+        {
+          "icon": "upload_file",
+          "id": "worksUpload",
+          "kind": "button",
+          "label": "上传 DOCX、PDF 或 TXT",
+          "note": "文件超过 20MB 或解析失败时，引导手动粘贴。",
+          "size": 240,
+          "variant": "filled"
+        },
+        {
+          "icon": "content_paste",
+          "id": "worksPaste",
+          "kind": "button",
+          "label": "粘贴文本",
+          "size": 200,
+          "variant": "outlined"
+        }
+      ],
+      "x": 4340,
+      "y": 130
+    },
+    {
+      "axis": "y",
+      "id": "worksList",
+      "items": [
+        {
+          "action": {
+            "to": "works",
+            "transition": "fade"
+          },
+          "icon": "description",
+          "icon2": "more_vert",
+          "id": "work1",
+          "kind": "listItem",
+          "label": "雨夜便利店",
+          "size": 1000,
+          "supporting": "短篇小说 · 3,248 字 · 今天 14:20",
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "works",
+            "transition": "fade"
+          },
+          "icon": "description",
+          "icon2": "more_vert",
+          "id": "work2",
+          "kind": "listItem",
+          "label": "城市观察笔记",
+          "size": 1000,
+          "supporting": "散文 · 5,106 字 · 昨天 09:12",
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "works",
+            "transition": "fade"
+          },
+          "icon": "description",
+          "icon2": "more_vert",
+          "id": "work3",
+          "kind": "listItem",
+          "label": "人物访谈：修表匠",
+          "size": 1000,
+          "supporting": "人物特写 · 8,420 字 · 11 月 26 日",
+          "variant": "filled"
+        }
+      ],
+      "x": 4340,
+      "y": 360
+    },
+    {
+      "axis": "x",
+      "id": "projectsRail",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "home",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projects",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "works",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providers",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "projectsRailItem",
+          "kind": "navRail",
+          "label": "",
+          "railExpanded": true,
+          "selected": 1,
+          "size2": 800,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 0,
+      "y": 880
+    },
+    {
+      "axis": "x",
+      "id": "projectsBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "workbench",
+              "transition": "none"
+            }
+          },
+          "icon": null,
+          "icon2": "add",
+          "id": "projectsBarItem",
+          "kind": "topAppBar",
+          "label": "创作会话",
+          "size": 1060,
+          "variant": "filled"
+        }
+      ],
+      "x": 220,
+      "y": 880
+    },
+    {
+      "axis": "y",
+      "id": "projectsHeading",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "projectsTitle",
+          "kind": "text",
+          "label": "从上次停下的地方继续",
+          "size": 30,
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "workbench",
+            "transition": "none"
+          },
+          "icon": "add",
+          "id": "projectsNew",
+          "kind": "button",
+          "label": "新建创作",
+          "size": 180,
+          "variant": "filled"
+        }
+      ],
+      "x": 260,
+      "y": 1010
+    },
+    {
+      "axis": "x",
+      "id": "projectsFilters",
+      "items": [
+        {
+          "checked": true,
+          "icon": null,
+          "id": "filterAll",
+          "kind": "chip",
+          "label": "全部",
+          "variant": "filled"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "filterDraft",
+          "kind": "chip",
+          "label": "草稿",
+          "variant": "outlined"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "filterProgress",
+          "kind": "chip",
+          "label": "进行中",
+          "variant": "outlined"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "filterFinal",
+          "kind": "chip",
+          "label": "已定稿",
+          "variant": "outlined"
+        }
+      ],
+      "x": 260,
+      "y": 1130
+    },
+    {
+      "axis": "y",
+      "id": "projectsList",
+      "items": [
+        {
+          "action": {
+            "to": "editor",
+            "transition": "slide"
+          },
+          "icon": "edit_note",
+          "id": "project1",
+          "kind": "card",
+          "label": "雨夜便利店",
+          "noImage": true,
+          "size": 1000,
+          "size2": 120,
+          "supporting": "进行中 · 正文生成 · 最近更新 14:32",
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "workbench",
+            "transition": "slide"
+          },
+          "icon": "edit_note",
+          "id": "project2",
+          "kind": "card",
+          "label": "一座城的夜班人",
+          "noImage": true,
+          "size": 1000,
+          "size2": 120,
+          "supporting": "草稿 · 等待选择灵感方向 · 昨天 20:18",
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "editor",
+            "transition": "slide"
+          },
+          "icon": "edit_note",
+          "id": "project3",
+          "kind": "card",
+          "label": "外婆的厨房",
+          "noImage": true,
+          "size": 1000,
+          "size2": 120,
+          "supporting": "已定稿 · 2,180 字 · 11 月 25 日",
+          "variant": "outlined"
+        }
+      ],
+      "x": 260,
+      "y": 1210
+    },
+    {
+      "axis": "x",
+      "id": "workbenchRail",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "home",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projects",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "works",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providers",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "workbenchRailItem",
+          "kind": "navRail",
+          "label": "",
+          "railExpanded": true,
+          "selected": 1,
+          "size2": 800,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 1360,
+      "y": 880
+    },
+    {
+      "axis": "x",
+      "id": "workbenchBar",
+      "items": [
+        {
+          "actions": {
+            "icon": {
+              "to": "projects",
+              "transition": "fade"
+            }
+          },
+          "icon": "arrow_back",
+          "icon2": "more_vert",
+          "id": "workbenchBarItem",
+          "kind": "topAppBar",
+          "label": "雨夜便利店",
+          "size": 1060,
+          "variant": "filled"
+        }
+      ],
+      "x": 1580,
+      "y": 880
+    },
+    {
+      "axis": "y",
+      "id": "workbenchProgress",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "workbenchStep",
+          "kind": "text",
+          "label": "第 1 步 · 找到想写的东西",
+          "size": 30,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "workbenchProgressBar",
+          "kind": "linearProgress",
+          "label": "",
+          "value": 20,
+          "variant": "filled"
+        }
+      ],
+      "x": 1620,
+      "y": 1010
+    },
+    {
+      "axis": "y",
+      "id": "ideaInput",
+      "items": [
+        {
+          "icon": "edit",
+          "id": "ideaField",
+          "kind": "textField",
+          "label": "你今天想写什么？",
+          "size": 1000,
+          "supporting": "一个场景、一个人物，或一句模糊的话都可以。",
+          "variant": "outlined"
+        },
+        {
+          "icon": "auto_awesome",
+          "id": "ideaSurprise",
+          "kind": "button",
+          "label": "我没想法，帮我发挥",
+          "note": "不输入内容也可生成 3–5 个差异明显的方向。",
+          "size": 300,
+          "variant": "tonal"
+        }
+      ],
+      "x": 1620,
+      "y": 1135
+    },
+    {
+      "axis": "y",
+      "id": "referenceTitle",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "referenceText",
+          "kind": "text",
+          "label": "引用参考作品（可选）",
+          "size": 22,
+          "variant": "filled"
+        }
+      ],
+      "x": 1620,
+      "y": 1340
+    },
+    {
+      "axis": "y",
+      "id": "referenceList",
+      "items": [
+        {
+          "checked": true,
+          "icon": null,
+          "id": "reference1",
+          "kind": "checkbox",
+          "label": "雨夜便利店 · 3,248 字",
+          "size": 500,
+          "variant": "filled"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "reference2",
+          "kind": "checkbox",
+          "label": "城市观察笔记 · 5,106 字",
+          "size": 500,
+          "variant": "filled"
+        }
+      ],
+      "x": 1620,
+      "y": 1400
+    },
+    {
+      "axis": "x",
+      "id": "ideaCards",
+      "items": [
+        {
+          "action": {
+            "to": "promptReview",
+            "transition": "slide"
+          },
+          "icon": "lightbulb",
+          "id": "ideaCard1",
+          "kind": "card",
+          "label": "凌晨三点的买家",
+          "noImage": true,
+          "size": 320,
+          "size2": 220,
+          "supporting": "角度：便利店里，陌生人替彼此付掉一笔小钱。",
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "promptReview",
+            "transition": "slide"
+          },
+          "icon": "lightbulb",
+          "id": "ideaCard2",
+          "kind": "card",
+          "label": "最后一班公交",
+          "noImage": true,
+          "size": 320,
+          "size2": 220,
+          "supporting": "角度：司机记得所有乘客，却没人记得他。",
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "promptReview",
+            "transition": "slide"
+          },
+          "icon": "lightbulb",
+          "id": "ideaCard3",
+          "kind": "card",
+          "label": "雨停之前",
+          "noImage": true,
+          "size": 320,
+          "size2": 220,
+          "supporting": "角度：一场雨让两个多年未见的人重新开口。",
+          "variant": "outlined"
+        }
+      ],
+      "x": 1620,
+      "y": 1530
+    },
+    {
+      "axis": "x",
+      "id": "workbenchBottom",
+      "items": [
+        {
+          "icon": "refresh",
+          "id": "ideaReject",
+          "kind": "button",
+          "label": "不满意，换一批",
+          "note": "记录反馈，并将已展示方向加入排除列表。",
+          "size": 220,
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "promptReview",
+            "transition": "slide"
+          },
+          "icon": "arrow_forward",
+          "id": "ideaAccept",
+          "kind": "button",
+          "label": "就写这个，下一步",
+          "size": 260,
+          "variant": "filled"
+        }
+      ],
+      "x": 1620,
+      "y": 1820
+    },
+    {
+      "axis": "x",
+      "id": "promptRail",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "home",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projects",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "works",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providers",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "promptRailItem",
+          "kind": "navRail",
+          "label": "",
+          "railExpanded": true,
+          "selected": 1,
+          "size2": 800,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 2720,
+      "y": 880
+    },
+    {
+      "axis": "x",
+      "id": "promptBar",
+      "items": [
+        {
+          "actions": {
+            "icon": {
+              "to": "workbench",
+              "transition": "fade"
+            }
+          },
+          "icon": "arrow_back",
+          "icon2": "edit",
+          "id": "promptBarItem",
+          "kind": "topAppBar",
+          "label": "确认写作提示词",
+          "size": 1060,
+          "variant": "filled"
+        }
+      ],
+      "x": 2940,
+      "y": 880
+    },
+    {
+      "axis": "y",
+      "id": "promptProgress",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "promptStep",
+          "kind": "text",
+          "label": "第 4 步 · 写作提示词",
+          "size": 30,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "promptProgressBar",
+          "kind": "linearProgress",
+          "label": "",
+          "value": 60,
+          "variant": "filled"
+        }
+      ],
+      "x": 2980,
+      "y": 1010
+    },
+    {
+      "axis": "y",
+      "id": "writingPromptCard",
+      "items": [
+        {
+          "icon": "edit_note",
+          "id": "writingCore",
+          "kind": "card",
+          "label": "核心表达",
+          "noImage": true,
+          "size": 1000,
+          "size2": 140,
+          "supporting": "写在城市最安静的时刻，陌生人如何短暂地接住彼此。",
+          "variant": "filled"
+        },
+        {
+          "icon": "short_text",
+          "id": "structureItem1",
+          "kind": "listItem",
+          "label": "01 · 雨夜的便利店",
+          "size": 1000,
+          "supporting": "建立场景与孤独感 · 300 字",
+          "variant": "filled"
+        },
+        {
+          "icon": "short_text",
+          "id": "structureItem2",
+          "kind": "listItem",
+          "label": "02 · 一笔代付",
+          "size": 1000,
+          "supporting": "引入冲突与人物关系 · 500 字",
+          "variant": "filled"
+        },
+        {
+          "icon": "short_text",
+          "id": "structureItem3",
+          "kind": "listItem",
+          "label": "03 · 天亮以前",
+          "size": 1000,
+          "supporting": "完成情绪转折与留白 · 400 字",
+          "variant": "filled"
+        }
+      ],
+      "x": 2980,
+      "y": 1135
+    },
+    {
+      "axis": "x",
+      "id": "promptConstraints",
+      "items": [
+        {
+          "checked": true,
+          "icon": null,
+          "id": "genreChip",
+          "kind": "chip",
+          "label": "短篇小说",
+          "variant": "filled"
+        },
+        {
+          "checked": true,
+          "icon": null,
+          "id": "personChip",
+          "kind": "chip",
+          "label": "第三人称",
+          "variant": "filled"
+        },
+        {
+          "checked": true,
+          "icon": null,
+          "id": "lengthChip",
+          "kind": "chip",
+          "label": "1200 字",
+          "variant": "filled"
+        }
+      ],
+      "x": 2980,
+      "y": 1570
+    },
+    {
+      "axis": "y",
+      "id": "styleCard",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "styleTitle",
+          "kind": "text",
+          "label": "文风提示词",
+          "size": 22,
+          "variant": "filled"
+        },
+        {
+          "checked": true,
+          "icon": null,
+          "id": "styleSwitch",
+          "kind": "switch",
+          "label": "使用我的作品学习文风",
+          "size": 1000,
+          "variant": "filled"
+        },
+        {
+          "icon": "gesture",
+          "id": "styleSummary",
+          "kind": "card",
+          "label": "冷静、克制，留有停顿",
+          "noImage": true,
+          "size": 1000,
+          "size2": 150,
+          "supporting": "长短句交错；避免感叹句；保留生活细节与具体动作。",
+          "variant": "outlined"
+        }
+      ],
+      "x": 2980,
+      "y": 1660
+    },
+    {
+      "axis": "x",
+      "id": "promptBottom",
+      "items": [
+        {
+          "icon": "refresh",
+          "id": "promptReject",
+          "kind": "button",
+          "label": "不满意，重新生成",
+          "note": "选择太抽象、语气不对、结构乱等标签，并记录备注。",
+          "size": 240,
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "editor",
+            "transition": "slide"
+          },
+          "icon": "arrow_forward",
+          "id": "promptAccept",
+          "kind": "button",
+          "label": "满意，生成正文",
+          "size": 260,
+          "variant": "filled"
+        }
+      ],
+      "x": 2980,
+      "y": 1910
+    },
+    {
+      "axis": "x",
+      "id": "editorRail",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "home",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projects",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "works",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providers",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "editorRailItem",
+          "kind": "navRail",
+          "label": "",
+          "railExpanded": true,
+          "selected": 1,
+          "size2": 800,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 4080,
+      "y": 880
+    },
+    {
+      "axis": "x",
+      "id": "editorBar",
+      "items": [
+        {
+          "actions": {
+            "icon": {
+              "to": "promptReview",
+              "transition": "fade"
+            }
+          },
+          "icon": "arrow_back",
+          "icon2": "more_vert",
+          "id": "editorBarItem",
+          "kind": "topAppBar",
+          "label": "正文编辑 · v1",
+          "size": 1060,
+          "variant": "filled"
+        }
+      ],
+      "x": 4300,
+      "y": 880
+    },
+    {
+      "axis": "x",
+      "id": "editorTools",
+      "items": [
+        {
+          "icon": "history",
+          "id": "versionButton",
+          "kind": "button",
+          "label": "版本 1 / 1",
+          "size": 170,
+          "variant": "outlined"
+        },
+        {
+          "icon": "refresh",
+          "id": "regenerateButton",
+          "kind": "button",
+          "label": "重新生成",
+          "size": 170,
+          "variant": "tonal"
+        },
+        {
+          "icon": "download",
+          "id": "exportButton",
+          "kind": "button",
+          "label": "导出",
+          "size": 140,
+          "variant": "outlined"
+        },
+        {
+          "icon": "content_copy",
+          "id": "copyButton",
+          "kind": "iconButton",
+          "label": "",
+          "variant": "filled"
+        }
+      ],
+      "x": 4340,
+      "y": 1010
+    },
+    {
+      "axis": "x",
+      "id": "editorMeta",
+      "items": [
+        {
+          "checked": true,
+          "icon": "check_circle",
+          "id": "editorStatus",
+          "kind": "chip",
+          "label": "已自动保存",
+          "variant": "filled"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "editorWords",
+          "kind": "chip",
+          "label": "1,186 字",
+          "variant": "outlined"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "editorModel",
+          "kind": "chip",
+          "label": "deepseek-chat",
+          "variant": "outlined"
+        }
+      ],
+      "x": 4340,
+      "y": 1110
+    },
+    {
+      "axis": "y",
+      "id": "editorPaper",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "draftTitle",
+          "kind": "text",
+          "label": "凌晨三点的便利店",
+          "size": 36,
+          "variant": "filled"
+        },
+        {
+          "icon": "edit_note",
+          "id": "draftBody",
+          "kind": "card",
+          "label": "雨在凌晨三点变得很小。",
+          "noImage": true,
+          "note": "正文编辑区保留段落与换行；每次重新生成都会创建新版本，旧稿继续保留。",
+          "size": 1000,
+          "size2": 560,
+          "supporting": "便利店只剩两盏灯还亮着。店员趴在收银台后面，玻璃门外没有人影……正文可直接编辑，生成时逐字流式显示。",
+          "variant": "outlined"
+        }
+      ],
+      "x": 4340,
+      "y": 1200
+    },
+    {
+      "axis": "x",
+      "id": "editorBottom",
+      "items": [
+        {
+          "icon": "refresh",
+          "id": "draftReject",
+          "kind": "button",
+          "label": "不满意，记录反馈并重生",
+          "note": "快速标签与备注写入 FeedbackEvent，重生时携带全部历史反馈。",
+          "size": 300,
+          "variant": "outlined"
+        },
+        {
+          "icon": "check",
+          "id": "draftAccept",
+          "kind": "button",
+          "label": "满意，定稿",
+          "note": "状态推进为 FINAL，可导出 Markdown 或 TXT。",
+          "size": 220,
+          "variant": "filled"
+        }
+      ],
+      "x": 4340,
+      "y": 1850
+    },
+    {
+      "axis": "x",
+      "id": "settingsRail",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "home",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projects",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "works",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providers",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settings",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "settingsRailItem",
+          "kind": "navRail",
+          "label": "",
+          "railExpanded": true,
+          "selected": 4,
+          "size2": 800,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 5440,
+      "y": 880
+    },
+    {
+      "axis": "x",
+      "id": "settingsBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "landing",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "icon2": "logout",
+          "id": "settingsBarItem",
+          "kind": "topAppBar",
+          "label": "账户设置",
+          "size": 1060,
+          "variant": "filled"
+        }
+      ],
+      "x": 5660,
+      "y": 880
+    },
+    {
+      "axis": "y",
+      "id": "settingsIntro",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "settingsTitle",
+          "kind": "text",
+          "label": "账号与偏好",
+          "size": 30,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "settingsSub",
+          "kind": "text",
+          "label": "修改资料、默认模型、界面外观与数据管理。",
+          "size": 18,
+          "variant": "filled"
+        }
+      ],
+      "x": 5700,
+      "y": 1010
+    },
+    {
+      "axis": "y",
+      "id": "settingsProfile",
+      "items": [
+        {
+          "icon": "mail",
+          "id": "profileEmail",
+          "kind": "textField",
+          "label": "邮箱",
+          "size": 1000,
+          "supporting": "writer@example.com",
+          "variant": "outlined"
+        },
+        {
+          "icon": "password",
+          "id": "profilePassword",
+          "kind": "button",
+          "label": "修改密码",
+          "size": 180,
+          "variant": "outlined"
+        }
+      ],
+      "x": 5700,
+      "y": 1135
+    },
+    {
+      "axis": "y",
+      "id": "settingsDefault",
+      "items": [
+        {
+          "icon": "key",
+          "id": "defaultProvider",
+          "kind": "select",
+          "label": "默认服务商",
+          "selected": 0,
+          "size": 1000,
+          "supporting": "AI 调用优先使用该配置",
+          "tabs": [
+            {
+              "label": "DeepSeek 官方"
+            },
+            {
+              "label": "硅基流动"
+            },
+            {
+              "label": "中转站 A"
+            }
+          ],
+          "variant": "outlined"
+        },
+        {
+          "icon": "dark_mode",
+          "id": "themeSelect",
+          "kind": "select",
+          "label": "界面外观",
+          "selected": 0,
+          "size": 1000,
+          "supporting": "浅色、深色或跟随系统",
+          "tabs": [
+            {
+              "label": "跟随系统"
+            },
+            {
+              "label": "浅色"
+            },
+            {
+              "label": "深色"
+            }
+          ],
+          "variant": "outlined"
+        }
+      ],
+      "x": 5700,
+      "y": 1300
+    },
+    {
+      "axis": "y",
+      "id": "settingsData",
+      "items": [
+        {
+          "checked": true,
+          "icon": null,
+          "id": "autoSave",
+          "kind": "switch",
+          "label": "每一步自动保存",
+          "size": 1000,
+          "variant": "filled"
+        },
+        {
+          "icon": "download",
+          "id": "exportData",
+          "kind": "button",
+          "label": "导出全部会话数据",
+          "size": 240,
+          "variant": "outlined"
+        },
+        {
+          "icon": "delete_forever",
+          "id": "deleteAccount",
+          "kind": "button",
+          "label": "注销账号",
+          "note": "需要二次确认，删除账号、会话、作品与反馈记录。",
+          "size": 160,
+          "variant": "text"
+        }
+      ],
+      "x": 5700,
+      "y": 1500
+    },
+    {
+      "axis": "x",
+      "id": "landingMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "loginMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": "edit_note",
+          "icon2": "login",
+          "id": "landingMobileBarItem",
+          "kind": "topAppBar",
+          "label": "墨流 · 写作工作台",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 0,
+      "y": 3000
+    },
+    {
+      "axis": "y",
+      "id": "landingMobileHero",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "landingMobileEyebrow",
+          "kind": "text",
+          "label": "从一个念头，到一篇成稿",
+          "size": 18,
+          "variant": "filled"
+        },
+        {
+          "bold": true,
+          "icon": null,
+          "id": "landingMobileTitle",
+          "kind": "text",
+          "label": "让写作有方向，也有你的语气",
+          "size": 30,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "landingMobileSub",
+          "kind": "text",
+          "label": "多轮收敛灵感、结构与文风，随时保存进度。",
+          "size": 17,
+          "variant": "filled"
+        }
+      ],
+      "x": 16,
+      "y": 3130
+    },
+    {
+      "axis": "y",
+      "id": "landingMobileActions",
+      "items": [
+        {
+          "action": {
+            "to": "loginMobile",
+            "transition": "slide"
+          },
+          "icon": "arrow_forward",
+          "id": "landingMobileRegister",
+          "kind": "button",
+          "label": "免费开始写作",
+          "size": 380,
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "loginMobile",
+            "transition": "fade"
+          },
+          "icon": null,
+          "id": "landingMobileLogin",
+          "kind": "button",
+          "label": "已有账号，登录",
+          "size": 380,
+          "variant": "text"
+        }
+      ],
+      "x": 16,
+      "y": 3300
+    },
+    {
+      "axis": "y",
+      "id": "landingMobileFeatures",
+      "items": [
+        {
+          "icon": "lightbulb",
+          "id": "featureIdeaM",
+          "kind": "card",
+          "label": "灵感收敛",
+          "noImage": true,
+          "size": 380,
+          "size2": 105,
+          "supporting": "没有想法也能开始，系统给出差异明显的方向。",
+          "variant": "outlined"
+        },
+        {
+          "icon": "gesture",
+          "id": "featureStyleM",
+          "kind": "card",
+          "label": "写出你的语气",
+          "noImage": true,
+          "size": 380,
+          "size2": 105,
+          "supporting": "用自己的作品提炼句法、节奏、用词与修辞。",
+          "variant": "outlined"
+        },
+        {
+          "icon": "history",
+          "id": "featureResumeM",
+          "kind": "card",
+          "label": "进度自动保存",
+          "noImage": true,
+          "size": 380,
+          "size2": 105,
+          "supporting": "每一步都会保存，关闭页面后继续上次创作。",
+          "variant": "outlined"
+        }
+      ],
+      "x": 16,
+      "y": 3470
+    },
+    {
+      "axis": "x",
+      "id": "loginMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon": {
+              "to": "landingMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": "arrow_back",
+          "icon2": null,
+          "id": "loginMobileBarItem",
+          "kind": "topAppBar",
+          "label": "欢迎回来",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 500,
+      "y": 3000
+    },
+    {
+      "axis": "y",
+      "id": "loginMobileHeading",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "loginMobileTitle",
+          "kind": "text",
+          "label": "继续你的创作",
+          "size": 26,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "loginMobileSub",
+          "kind": "text",
+          "label": "使用邮箱登录，或创建一个新账号。",
+          "size": 17,
+          "variant": "filled"
+        }
+      ],
+      "x": 516,
+      "y": 3120
+    },
+    {
+      "axis": "y",
+      "id": "loginMobileForm",
+      "items": [
+        {
+          "icon": "mail",
+          "id": "loginMobileEmail",
+          "kind": "textField",
+          "label": "邮箱",
+          "supporting": "name@example.com",
+          "variant": "outlined"
+        },
+        {
+          "icon": "lock",
+          "id": "loginMobilePassword",
+          "kind": "textField",
+          "label": "密码",
+          "supporting": "至少 8 位",
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "homeMobile",
+            "transition": "slide"
+          },
+          "icon": "login",
+          "id": "loginMobileSubmit",
+          "kind": "button",
+          "label": "登录",
+          "size": 380,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "loginMobileRegister",
+          "kind": "button",
+          "label": "没有账号？立即注册",
+          "note": "切换到邮箱与密码注册表单。",
+          "size": 380,
+          "variant": "text"
+        }
+      ],
+      "x": 516,
+      "y": 3240
+    },
+    {
+      "axis": "x",
+      "id": "homeMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "settingsMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "icon2": "account_circle",
+          "id": "homeMobileBarItem",
+          "kind": "topAppBar",
+          "label": "工作台",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 1000,
+      "y": 3000
+    },
+    {
+      "axis": "y",
+      "id": "homeMobileIntro",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "homeMobileTitle",
+          "kind": "text",
+          "label": "下午好，今天要写点什么？",
+          "size": 24,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "homeMobileSub",
+          "kind": "text",
+          "label": "从上次中断的步骤继续，或开始一段新的创作。",
+          "size": 16,
+          "variant": "filled"
+        }
+      ],
+      "x": 1016,
+      "y": 3110
+    },
+    {
+      "axis": "x",
+      "id": "homeMobileStats",
+      "items": [
+        {
+          "icon": "pending",
+          "id": "statOngoingM",
+          "kind": "card",
+          "label": "进行中",
+          "noImage": true,
+          "size": 116,
+          "size2": 100,
+          "supporting": "3 个会话",
+          "variant": "filled"
+        },
+        {
+          "icon": "edit_note",
+          "id": "statDraftM",
+          "kind": "card",
+          "label": "待继续",
+          "noImage": true,
+          "size": 116,
+          "size2": 100,
+          "supporting": "5 个草稿",
+          "variant": "outlined"
+        },
+        {
+          "icon": "library_books",
+          "id": "statWorksM",
+          "kind": "card",
+          "label": "作品库",
+          "noImage": true,
+          "size": 116,
+          "size2": 100,
+          "supporting": "18 篇参考",
+          "variant": "outlined"
+        }
+      ],
+      "x": 1016,
+      "y": 3205
+    },
+    {
+      "axis": "y",
+      "id": "homeMobileActions",
+      "items": [
+        {
+          "action": {
+            "to": "workbenchMobile",
+            "transition": "none"
+          },
+          "icon": "add",
+          "id": "homeNewM",
+          "kind": "button",
+          "label": "开始新创作",
+          "size": 380,
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "editorMobile",
+            "transition": "slide"
+          },
+          "icon": "play_arrow",
+          "id": "homeContinueM",
+          "kind": "button",
+          "label": "继续雨夜便利店",
+          "size": 380,
+          "variant": "tonal"
+        },
+        {
+          "action": {
+            "to": "worksMobile",
+            "transition": "fade"
+          },
+          "icon": "upload_file",
+          "id": "homeWorksM",
+          "kind": "button",
+          "label": "管理作品库",
+          "size": 380,
+          "variant": "text"
+        }
+      ],
+      "x": 1016,
+      "y": 3330
+    },
+    {
+      "axis": "y",
+      "id": "homeMobileRecent",
+      "items": [
+        {
+          "action": {
+            "to": "editorMobile",
+            "transition": "slide"
+          },
+          "icon": "history",
+          "icon2": "arrow_forward",
+          "id": "homeRecentListM",
+          "kind": "listItem",
+          "label": "雨夜便利店",
+          "size": 380,
+          "supporting": "正文生成 · v1 · 最近编辑 14:32",
+          "variant": "filled"
+        }
+      ],
+      "x": 1016,
+      "y": 3550
+    },
+    {
+      "axis": "x",
+      "id": "homeMobileNav",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "homeMobile",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projectsMobile",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "worksMobile",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providersMobile",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settingsMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "homeMobileNavItem",
+          "kind": "bottomNav",
+          "label": "",
+          "selected": 0,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 1000,
+      "y": 3788
+    },
+    {
+      "axis": "x",
+      "id": "worksMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "worksMobile",
+              "transition": "none"
+            }
+          },
+          "icon": null,
+          "icon2": "upload_file",
+          "id": "worksMobileBarItem",
+          "kind": "topAppBar",
+          "label": "作品库",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 1500,
+      "y": 3000
+    },
+    {
+      "axis": "y",
+      "id": "worksMobileSearch",
+      "items": [
+        {
+          "icon": "search",
+          "icon2": "tune",
+          "id": "worksSearchM",
+          "kind": "searchBar",
+          "label": "搜索标题或正文内容",
+          "size": 380,
+          "variant": "filled"
+        }
+      ],
+      "x": 1516,
+      "y": 3110
+    },
+    {
+      "axis": "x",
+      "id": "worksMobileTools",
+      "items": [
+        {
+          "icon": "upload_file",
+          "id": "worksUploadM",
+          "kind": "button",
+          "label": "上传文件",
+          "note": "支持 DOCX、PDF、TXT；文件超过 20MB 或解析失败时引导手动粘贴。",
+          "size": 182,
+          "variant": "filled"
+        },
+        {
+          "icon": "content_paste",
+          "id": "worksPasteM",
+          "kind": "button",
+          "label": "粘贴文本",
+          "size": 182,
+          "variant": "outlined"
+        }
+      ],
+      "x": 1516,
+      "y": 3185
+    },
+    {
+      "axis": "y",
+      "id": "worksMobileList",
+      "items": [
+        {
+          "action": {
+            "to": "worksMobile",
+            "transition": "fade"
+          },
+          "icon": "description",
+          "icon2": "more_vert",
+          "id": "work1M",
+          "kind": "listItem",
+          "label": "雨夜便利店",
+          "size": 380,
+          "supporting": "短篇小说 · 3,248 字 · 今天 14:20",
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "worksMobile",
+            "transition": "fade"
+          },
+          "icon": "description",
+          "icon2": "more_vert",
+          "id": "work2M",
+          "kind": "listItem",
+          "label": "城市观察笔记",
+          "size": 380,
+          "supporting": "散文 · 5,106 字 · 昨天 09:12",
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "worksMobile",
+            "transition": "fade"
+          },
+          "icon": "description",
+          "icon2": "more_vert",
+          "id": "work3M",
+          "kind": "listItem",
+          "label": "人物访谈：修表匠",
+          "size": 380,
+          "supporting": "人物特写 · 8,420 字 · 11 月 26 日",
+          "variant": "filled"
+        }
+      ],
+      "x": 1516,
+      "y": 3270
+    },
+    {
+      "axis": "x",
+      "id": "worksMobileNav",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "homeMobile",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projectsMobile",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "worksMobile",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providersMobile",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settingsMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "worksMobileNavItem",
+          "kind": "bottomNav",
+          "label": "",
+          "selected": 2,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 1500,
+      "y": 3788
+    },
+    {
+      "axis": "x",
+      "id": "providerMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "providersMobile",
+              "transition": "none"
+            }
+          },
+          "icon": null,
+          "icon2": "add",
+          "id": "providerMobileBarItem",
+          "kind": "topAppBar",
+          "label": "服务商设置",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 2000,
+      "y": 3000
+    },
+    {
+      "axis": "y",
+      "id": "providerMobileIntro",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "providerMobileTitle",
+          "kind": "text",
+          "label": "连接你的模型",
+          "size": 22,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "providerMobileHelp",
+          "kind": "text",
+          "label": "Key 使用 AES-256-GCM 加密，界面只显示后四位。",
+          "size": 15,
+          "variant": "filled"
+        }
+      ],
+      "x": 2016,
+      "y": 3110
+    },
+    {
+      "axis": "x",
+      "id": "providerMobileAdd",
+      "items": [
+        {
+          "icon": "add",
+          "id": "providerAddButtonM",
+          "kind": "button",
+          "label": "添加服务商",
+          "size": 380,
+          "variant": "filled"
+        }
+      ],
+      "x": 2016,
+      "y": 3205
+    },
+    {
+      "axis": "y",
+      "id": "providerMobileList",
+      "items": [
+        {
+          "icon": "key",
+          "id": "providerDeepseekM",
+          "kind": "card",
+          "label": "DeepSeek 官方",
+          "noImage": true,
+          "size": 380,
+          "size2": 100,
+          "supporting": "deepseek-chat · sk-…4f2a · 默认",
+          "variant": "filled"
+        },
+        {
+          "icon": "key",
+          "id": "providerSiliconM",
+          "kind": "card",
+          "label": "硅基流动",
+          "noImage": true,
+          "size": 380,
+          "size2": 100,
+          "supporting": "Qwen/Qwen2.5-7B-Instruct · sk-…91cd",
+          "variant": "outlined"
+        },
+        {
+          "icon": "key",
+          "id": "providerCustomM",
+          "kind": "card",
+          "label": "中转站 A",
+          "noImage": true,
+          "size": 380,
+          "size2": 100,
+          "supporting": "gpt-4o-mini · sk-…77e0",
+          "variant": "outlined"
+        }
+      ],
+      "x": 2016,
+      "y": 3285
+    },
+    {
+      "axis": "x",
+      "id": "providerMobileNav",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "homeMobile",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projectsMobile",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "worksMobile",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providersMobile",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settingsMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "providerMobileNavItem",
+          "kind": "bottomNav",
+          "label": "",
+          "selected": 3,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 2000,
+      "y": 3788
+    },
+    {
+      "axis": "x",
+      "id": "projectsMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "workbenchMobile",
+              "transition": "none"
+            }
+          },
+          "icon": null,
+          "icon2": "add",
+          "id": "projectsMobileBarItem",
+          "kind": "topAppBar",
+          "label": "创作会话",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 0,
+      "y": 4500
+    },
+    {
+      "axis": "y",
+      "id": "projectsMobileHeading",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "projectsMobileTitle",
+          "kind": "text",
+          "label": "从上次停下的地方继续",
+          "size": 22,
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "workbenchMobile",
+            "transition": "none"
+          },
+          "icon": "add",
+          "id": "projectsNewM",
+          "kind": "button",
+          "label": "新建创作",
+          "size": 380,
+          "variant": "filled"
+        }
+      ],
+      "x": 16,
+      "y": 4610
+    },
+    {
+      "axis": "x",
+      "id": "projectsMobileFilters",
+      "items": [
+        {
+          "checked": true,
+          "icon": null,
+          "id": "filterAllM",
+          "kind": "chip",
+          "label": "全部",
+          "variant": "filled"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "filterDraftM",
+          "kind": "chip",
+          "label": "草稿",
+          "variant": "outlined"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "filterProgressM",
+          "kind": "chip",
+          "label": "进行中",
+          "variant": "outlined"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "filterFinalM",
+          "kind": "chip",
+          "label": "已定稿",
+          "variant": "outlined"
+        }
+      ],
+      "x": 16,
+      "y": 4745
+    },
+    {
+      "axis": "y",
+      "id": "projectsMobileList",
+      "items": [
+        {
+          "action": {
+            "to": "editorMobile",
+            "transition": "slide"
+          },
+          "icon": "edit_note",
+          "id": "project1M",
+          "kind": "card",
+          "label": "雨夜便利店",
+          "noImage": true,
+          "size": 380,
+          "size2": 100,
+          "supporting": "进行中 · 正文生成 · 最近更新 14:32",
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "workbenchMobile",
+            "transition": "slide"
+          },
+          "icon": "edit_note",
+          "id": "project2M",
+          "kind": "card",
+          "label": "一座城的夜班人",
+          "noImage": true,
+          "size": 380,
+          "size2": 100,
+          "supporting": "草稿 · 等待选择灵感方向 · 昨天 20:18",
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "editorMobile",
+            "transition": "slide"
+          },
+          "icon": "edit_note",
+          "id": "project3M",
+          "kind": "card",
+          "label": "外婆的厨房",
+          "noImage": true,
+          "size": 380,
+          "size2": 100,
+          "supporting": "已定稿 · 2,180 字 · 11 月 25 日",
+          "variant": "outlined"
+        }
+      ],
+      "x": 16,
+      "y": 4815
+    },
+    {
+      "axis": "x",
+      "id": "projectsMobileNav",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "homeMobile",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projectsMobile",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "worksMobile",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providersMobile",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settingsMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "projectsMobileNavItem",
+          "kind": "bottomNav",
+          "label": "",
+          "selected": 1,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 0,
+      "y": 5288
+    },
+    {
+      "axis": "x",
+      "id": "workbenchMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon": {
+              "to": "projectsMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": "arrow_back",
+          "icon2": "more_vert",
+          "id": "workbenchMobileBarItem",
+          "kind": "topAppBar",
+          "label": "雨夜便利店",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 500,
+      "y": 4500
+    },
+    {
+      "axis": "y",
+      "id": "workbenchMobileProgress",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "workbenchMobileStep",
+          "kind": "text",
+          "label": "第 1 步 · 找到想写的东西",
+          "size": 20,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "workbenchMobileProgressBar",
+          "kind": "linearProgress",
+          "label": "",
+          "value": 20,
+          "variant": "filled"
+        }
+      ],
+      "x": 516,
+      "y": 4610
+    },
+    {
+      "axis": "y",
+      "id": "ideaMobileInput",
+      "items": [
+        {
+          "icon": "edit",
+          "id": "ideaFieldM",
+          "kind": "textField",
+          "label": "你今天想写什么？",
+          "size": 380,
+          "supporting": "一个场景、一个人物，或一句模糊的话都可以。",
+          "variant": "outlined"
+        },
+        {
+          "icon": "auto_awesome",
+          "id": "ideaSurpriseM",
+          "kind": "button",
+          "label": "我没想法，帮我发挥",
+          "note": "不输入内容也可生成 3–5 个差异明显的方向。",
+          "size": 380,
+          "variant": "tonal"
+        }
+      ],
+      "x": 516,
+      "y": 4700
+    },
+    {
+      "axis": "y",
+      "id": "referenceMobileTitle",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "referenceMobileText",
+          "kind": "text",
+          "label": "引用参考作品（可选）",
+          "size": 17,
+          "variant": "filled"
+        }
+      ],
+      "x": 516,
+      "y": 4860
+    },
+    {
+      "axis": "y",
+      "id": "referenceMobileList",
+      "items": [
+        {
+          "checked": true,
+          "icon": null,
+          "id": "reference1M",
+          "kind": "checkbox",
+          "label": "雨夜便利店 · 3,248 字",
+          "size": 380,
+          "variant": "filled"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "reference2M",
+          "kind": "checkbox",
+          "label": "城市观察笔记 · 5,106 字",
+          "size": 380,
+          "variant": "filled"
+        }
+      ],
+      "x": 516,
+      "y": 4900
+    },
+    {
+      "axis": "y",
+      "id": "ideaMobileCards",
+      "items": [
+        {
+          "action": {
+            "to": "promptReviewMobile",
+            "transition": "slide"
+          },
+          "icon": "lightbulb",
+          "id": "ideaCard1M",
+          "kind": "card",
+          "label": "凌晨三点的买家",
+          "noImage": true,
+          "size": 380,
+          "size2": 110,
+          "supporting": "角度：便利店里，陌生人替彼此付掉一笔小钱。",
+          "variant": "filled"
+        },
+        {
+          "action": {
+            "to": "promptReviewMobile",
+            "transition": "slide"
+          },
+          "icon": "lightbulb",
+          "id": "ideaCard2M",
+          "kind": "card",
+          "label": "最后一班公交",
+          "noImage": true,
+          "size": 380,
+          "size2": 110,
+          "supporting": "角度：司机记得所有乘客，却没人记得他。",
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "promptReviewMobile",
+            "transition": "slide"
+          },
+          "icon": "lightbulb",
+          "id": "ideaCard3M",
+          "kind": "card",
+          "label": "雨停之前",
+          "noImage": true,
+          "size": 380,
+          "size2": 110,
+          "supporting": "角度：一场雨让两个多年未见的人重新开口。",
+          "variant": "outlined"
+        }
+      ],
+      "x": 516,
+      "y": 5020
+    },
+    {
+      "axis": "x",
+      "id": "workbenchMobileBottom",
+      "items": [
+        {
+          "icon": "refresh",
+          "id": "ideaRejectM",
+          "kind": "button",
+          "label": "换一批",
+          "note": "记录反馈，并将已展示方向加入排除列表。",
+          "size": 182,
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "promptReviewMobile",
+            "transition": "slide"
+          },
+          "icon": "arrow_forward",
+          "id": "ideaAcceptM",
+          "kind": "button",
+          "label": "就写这个，下一步",
+          "size": 182,
+          "variant": "filled"
+        }
+      ],
+      "x": 516,
+      "y": 5370
+    },
+    {
+      "axis": "x",
+      "id": "promptMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon": {
+              "to": "workbenchMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": "arrow_back",
+          "icon2": "edit",
+          "id": "promptMobileBarItem",
+          "kind": "topAppBar",
+          "label": "确认写作提示词",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 1000,
+      "y": 4500
+    },
+    {
+      "axis": "y",
+      "id": "promptMobileProgress",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "promptMobileStep",
+          "kind": "text",
+          "label": "第 4 步 · 写作提示词",
+          "size": 20,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "promptMobileProgressBar",
+          "kind": "linearProgress",
+          "label": "",
+          "value": 60,
+          "variant": "filled"
+        }
+      ],
+      "x": 1016,
+      "y": 4610
+    },
+    {
+      "axis": "y",
+      "id": "writingPromptMobile",
+      "items": [
+        {
+          "icon": "edit_note",
+          "id": "writingCoreM",
+          "kind": "card",
+          "label": "核心表达",
+          "noImage": true,
+          "size": 380,
+          "size2": 110,
+          "supporting": "写在城市最安静的时刻，陌生人如何短暂地接住彼此。",
+          "variant": "filled"
+        },
+        {
+          "icon": "short_text",
+          "id": "structureItem1M",
+          "kind": "listItem",
+          "label": "01 · 雨夜的便利店",
+          "size": 380,
+          "supporting": "建立场景与孤独感 · 300 字",
+          "variant": "filled"
+        },
+        {
+          "icon": "short_text",
+          "id": "structureItem2M",
+          "kind": "listItem",
+          "label": "02 · 一笔代付",
+          "size": 380,
+          "supporting": "引入冲突与人物关系 · 500 字",
+          "variant": "filled"
+        },
+        {
+          "icon": "short_text",
+          "id": "structureItem3M",
+          "kind": "listItem",
+          "label": "03 · 天亮以前",
+          "size": 380,
+          "supporting": "完成情绪转折与留白 · 400 字",
+          "variant": "filled"
+        }
+      ],
+      "x": 1016,
+      "y": 4700
+    },
+    {
+      "axis": "x",
+      "id": "promptMobileConstraints",
+      "items": [
+        {
+          "checked": true,
+          "icon": null,
+          "id": "genreChipM",
+          "kind": "chip",
+          "label": "短篇小说",
+          "variant": "filled"
+        },
+        {
+          "checked": true,
+          "icon": null,
+          "id": "personChipM",
+          "kind": "chip",
+          "label": "第三人称",
+          "variant": "filled"
+        },
+        {
+          "checked": true,
+          "icon": null,
+          "id": "lengthChipM",
+          "kind": "chip",
+          "label": "1200 字",
+          "variant": "filled"
+        }
+      ],
+      "x": 1016,
+      "y": 5065
+    },
+    {
+      "axis": "y",
+      "id": "styleMobileCard",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "styleMobileTitle",
+          "kind": "text",
+          "label": "文风提示词",
+          "size": 17,
+          "variant": "filled"
+        },
+        {
+          "checked": true,
+          "icon": null,
+          "id": "styleSwitchM",
+          "kind": "switch",
+          "label": "使用我的作品学习文风",
+          "size": 380,
+          "variant": "filled"
+        },
+        {
+          "icon": "gesture",
+          "id": "styleSummaryM",
+          "kind": "card",
+          "label": "冷静、克制，留有停顿",
+          "noImage": true,
+          "size": 380,
+          "size2": 120,
+          "supporting": "长短句交错；避免感叹句；保留生活细节与具体动作。",
+          "variant": "outlined"
+        }
+      ],
+      "x": 1016,
+      "y": 5140
+    },
+    {
+      "axis": "x",
+      "id": "promptMobileBottom",
+      "items": [
+        {
+          "icon": "refresh",
+          "id": "promptRejectM",
+          "kind": "button",
+          "label": "重新生成",
+          "note": "选择太抽象、语气不对、结构乱等标签，并记录备注。",
+          "size": 182,
+          "variant": "outlined"
+        },
+        {
+          "action": {
+            "to": "editorMobile",
+            "transition": "slide"
+          },
+          "icon": "arrow_forward",
+          "id": "promptAcceptM",
+          "kind": "button",
+          "label": "满意，生成正文",
+          "size": 182,
+          "variant": "filled"
+        }
+      ],
+      "x": 1016,
+      "y": 5400
+    },
+    {
+      "axis": "x",
+      "id": "editorMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon": {
+              "to": "promptReviewMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": "arrow_back",
+          "icon2": "more_vert",
+          "id": "editorMobileBarItem",
+          "kind": "topAppBar",
+          "label": "正文编辑 · v1",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 1500,
+      "y": 4500
+    },
+    {
+      "axis": "x",
+      "id": "editorMobileMeta",
+      "items": [
+        {
+          "checked": true,
+          "icon": "check_circle",
+          "id": "editorStatusM",
+          "kind": "chip",
+          "label": "已自动保存",
+          "variant": "filled"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "editorWordsM",
+          "kind": "chip",
+          "label": "1,186 字",
+          "variant": "outlined"
+        },
+        {
+          "checked": false,
+          "icon": null,
+          "id": "editorModelM",
+          "kind": "chip",
+          "label": "deepseek-chat",
+          "variant": "outlined"
+        }
+      ],
+      "x": 1516,
+      "y": 4610
+    },
+    {
+      "axis": "x",
+      "id": "editorMobileTools",
+      "items": [
+        {
+          "icon": "refresh",
+          "id": "regenerateButtonM",
+          "kind": "button",
+          "label": "重新生成",
+          "size": 182,
+          "variant": "tonal"
+        },
+        {
+          "icon": "download",
+          "id": "exportButtonM",
+          "kind": "button",
+          "label": "导出",
+          "size": 182,
+          "variant": "outlined"
+        }
+      ],
+      "x": 1516,
+      "y": 4685
+    },
+    {
+      "axis": "y",
+      "id": "editorMobilePaper",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "draftTitleM",
+          "kind": "text",
+          "label": "凌晨三点的便利店",
+          "size": 24,
+          "variant": "filled"
+        },
+        {
+          "icon": "edit_note",
+          "id": "draftBodyM",
+          "kind": "card",
+          "label": "雨在凌晨三点变得很小。",
+          "noImage": true,
+          "note": "正文编辑区保留段落与换行；每次重新生成都会创建新版本，旧稿继续保留。",
+          "size": 380,
+          "size2": 480,
+          "supporting": "便利店只剩两盏灯还亮着。店员趴在收银台后面，玻璃门外没有人影……正文可直接编辑，生成时逐字流式显示。",
+          "variant": "outlined"
+        }
+      ],
+      "x": 1516,
+      "y": 4770
+    },
+    {
+      "axis": "x",
+      "id": "editorMobileBottom",
+      "items": [
+        {
+          "icon": "refresh",
+          "id": "draftRejectM",
+          "kind": "button",
+          "label": "记录反馈并重生",
+          "note": "快速标签与备注写入 FeedbackEvent，重生时携带全部历史反馈。",
+          "size": 182,
+          "variant": "outlined"
+        },
+        {
+          "icon": "check",
+          "id": "draftAcceptM",
+          "kind": "button",
+          "label": "满意，定稿",
+          "note": "状态推进为 FINAL，可导出 Markdown 或 TXT。",
+          "size": 182,
+          "variant": "filled"
+        }
+      ],
+      "x": 1516,
+      "y": 5310
+    },
+    {
+      "axis": "x",
+      "id": "settingsMobileBar",
+      "items": [
+        {
+          "actions": {
+            "icon2": {
+              "to": "landingMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "icon2": "logout",
+          "id": "settingsMobileBarItem",
+          "kind": "topAppBar",
+          "label": "账户设置",
+          "size": 412,
+          "variant": "filled"
+        }
+      ],
+      "x": 2000,
+      "y": 4500
+    },
+    {
+      "axis": "y",
+      "id": "settingsMobileIntro",
+      "items": [
+        {
+          "bold": true,
+          "icon": null,
+          "id": "settingsMobileTitle",
+          "kind": "text",
+          "label": "账号与偏好",
+          "size": 22,
+          "variant": "filled"
+        },
+        {
+          "icon": null,
+          "id": "settingsMobileSub",
+          "kind": "text",
+          "label": "修改资料、默认模型、界面外观与数据管理。",
+          "size": 15,
+          "variant": "filled"
+        }
+      ],
+      "x": 2016,
+      "y": 4610
+    },
+    {
+      "axis": "y",
+      "id": "settingsMobileProfile",
+      "items": [
+        {
+          "icon": "mail",
+          "id": "profileEmailM",
+          "kind": "textField",
+          "label": "邮箱",
+          "size": 380,
+          "supporting": "writer@example.com",
+          "variant": "outlined"
+        },
+        {
+          "icon": "password",
+          "id": "profilePasswordM",
+          "kind": "button",
+          "label": "修改密码",
+          "size": 380,
+          "variant": "outlined"
+        }
+      ],
+      "x": 2016,
+      "y": 4700
+    },
+    {
+      "axis": "y",
+      "id": "settingsMobileDefault",
+      "items": [
+        {
+          "icon": "key",
+          "id": "defaultProviderM",
+          "kind": "select",
+          "label": "默认服务商",
+          "selected": 0,
+          "size": 380,
+          "supporting": "AI 调用优先使用该配置",
+          "tabs": [
+            {
+              "label": "DeepSeek 官方"
+            },
+            {
+              "label": "硅基流动"
+            },
+            {
+              "label": "中转站 A"
+            }
+          ],
+          "variant": "outlined"
+        },
+        {
+          "icon": "dark_mode",
+          "id": "themeSelectM",
+          "kind": "select",
+          "label": "界面外观",
+          "selected": 0,
+          "size": 380,
+          "supporting": "浅色、深色或跟随系统",
+          "tabs": [
+            {
+              "label": "跟随系统"
+            },
+            {
+              "label": "浅色"
+            },
+            {
+              "label": "深色"
+            }
+          ],
+          "variant": "outlined"
+        }
+      ],
+      "x": 2016,
+      "y": 4840
+    },
+    {
+      "axis": "y",
+      "id": "settingsMobileData",
+      "items": [
+        {
+          "checked": true,
+          "icon": null,
+          "id": "autoSaveM",
+          "kind": "switch",
+          "label": "每一步自动保存",
+          "size": 380,
+          "variant": "filled"
+        },
+        {
+          "icon": "download",
+          "id": "exportDataM",
+          "kind": "button",
+          "label": "导出全部会话数据",
+          "size": 380,
+          "variant": "outlined"
+        },
+        {
+          "icon": "delete_forever",
+          "id": "deleteAccountM",
+          "kind": "button",
+          "label": "注销账号",
+          "note": "需要二次确认，删除账号、会话、作品与反馈记录。",
+          "size": 380,
+          "variant": "text"
+        }
+      ],
+      "x": 2016,
+      "y": 4990
+    },
+    {
+      "axis": "x",
+      "id": "settingsMobileNav",
+      "items": [
+        {
+          "actions": {
+            "tab:0": {
+              "to": "homeMobile",
+              "transition": "fade"
+            },
+            "tab:1": {
+              "to": "projectsMobile",
+              "transition": "fade"
+            },
+            "tab:2": {
+              "to": "worksMobile",
+              "transition": "fade"
+            },
+            "tab:3": {
+              "to": "providersMobile",
+              "transition": "fade"
+            },
+            "tab:4": {
+              "to": "settingsMobile",
+              "transition": "fade"
+            }
+          },
+          "icon": null,
+          "id": "settingsMobileNavItem",
+          "kind": "bottomNav",
+          "label": "",
+          "selected": 4,
+          "tabs": [
+            {
+              "icon": "home",
+              "label": "首页"
+            },
+            {
+              "icon": "folder",
+              "label": "会话"
+            },
+            {
+              "icon": "library_books",
+              "label": "作品"
+            },
+            {
+              "icon": "key",
+              "label": "服务商"
+            },
+            {
+              "icon": "settings",
+              "label": "设置"
+            }
+          ],
+          "variant": "filled"
+        }
+      ],
+      "x": 2000,
+      "y": 5288
+    }
+  ],
+  "paletteKey": "mono",
+  "platform": "web",
+  "theme": {
+    "bothModes": true,
+    "contrast": "standard",
+    "dark": false,
+    "emphasized": false,
+    "font": "system",
+    "motion": "standard",
+    "shape": "rounded"
+  },
+  "title": "墨流写作工作台"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "writing-site-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "写作辅助网站后端：零原生编译依赖，基于 Node 内置 SQLite",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "init-admin": "node src/init-admin.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

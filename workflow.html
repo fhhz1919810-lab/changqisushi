@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写作站主工作流</title>
+<style>
+  html,body{margin:0;padding:0;background:transparent;color:var(--foreground,#e6e6ea);
+    font-family:var(--app-font,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif);}
+  #wrap{padding:4px 0 8px;color:var(--foreground,#e6e6ea);}
+  h4{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--muted-foreground,#9a9aa8);}
+  #diagram{width:100%;overflow:auto;max-height:1080px;}
+  #diagram svg{max-width:100%;height:auto;display:block;margin:0 auto;}
+  .hint{display:none;font-size:12.5px;color:var(--muted-foreground,#9a9aa8);margin:2px 0 8px;}
+  @media (max-width:760px){
+    #wrap{padding:2px 0}
+    h4{font-size:12.5px}
+    #diagram{max-height:72vh}
+    #diagram svg{width:880px !important;max-width:none !important;height:auto;margin:0}
+    .hint{display:block}
+  }
+  #err{display:none;font-size:13px;color:#f87171;white-space:pre-wrap;}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h4>写作辅助站 · 主工作流</h4>
+  <div class="hint">手机上面板较宽 —— 在框内左右滑动查看，或横过手机</div>
+  <div id="diagram">
+    <pre class="mermaid">
+flowchart TD
+    A([用户进入站点]) --> B{已登录?}
+    B -- 否 --> B1[注册 / 登录]
+    B1 --> C
+    B -- 是 --> C[新建创作会话]
+
+    C --> D{有想法吗?}
+    D -- 有 --> D1[输入一句 / 一段想法]
+    D -- 没有 --> D2[点「帮我发挥」<br/>AI 自拟几个初始切面]
+    D1 --> E
+    D2 --> E{自己上传素材?}
+
+    E -- 自己上传 --> E1[解析 txt / md / docx / pdf 或粘贴<br/>只分析本次上传内容，不自动引用历史文件]
+    E -- 跳过 --> F
+    E1 --> F[AI 分析<br/>主题 · 角度 · 情绪 · 可用素材]
+
+    F --> G[生成 3–5 张灵感方向卡片<br/>方向 + 切入角度 + 开篇钩子 + 俗套风险]
+    G --> H{用户操作}
+    H -- 换一批 --> G
+    H -- 选中一个 --> I[锁定当前灵感]
+
+    I --> J[询问文体 + 大致长度<br/>AI 推荐 2–3 组，可改选]
+    J --> K[生成「写作提示词」<br/>写什么 · 结构骨架 · 硬约束 · 禁忌]
+
+    K --> L{写作提示词满意吗?}
+    L -- 不满意 --> L1[弹框收集意见<br/>快速标签 + 自由输入]
+    L1 --> H
+    L -- 满意 --> M{要上传自己的作品学文风吗?}
+
+    M -- 不上传 --> P
+    M -- 自己上传 --> N[自己上传文风样本<br/>与灵感素材互不共用]
+    N --> O[分析文风<br/>句长 · 节奏 · 人称 · 词汇 · 修辞 · 标点习惯]
+    O --> O1[生成「文风提示词」]
+    O1 --> O2{文风提示词满意吗?}
+    O2 -- 不满意 --> O
+    O2 -- 满意 --> P
+
+    P[组装最终 Prompt<br/>写作提示词 管写什么 + 文风提示词 管怎么写]
+    P --> Q[生成文章 v1，落库为新版本]
+    Q --> R{文章满意吗?}
+    R -- 不满意 --> R1[弹框收集意见<br/>两份提示词保持不变]
+    R1 --> Q
+    R -- 满意 --> S[定稿<br/>可手工编辑 · 导出 MD / TXT · 保留全部版本]
+    S --> T([存入历史记录])
+    </pre>
+  </div>
+  <div id="err"></div>
+</div>
+
+<script type="module">
+  const vars = {
+    fontFamily: 'var(--app-font, -apple-system, "Segoe UI", "PingFang SC", sans-serif)',
+    primaryColor: '#4b5563',
+    primaryTextColor: '#ffffff',
+    primaryBorderColor: '#9ca3af',
+    secondaryColor: '#374151',
+    tertiaryColor: '#1f2937',
+    lineColor: '#9ca3af',
+    textColor: '#e5e7eb',
+    edgeLabelBackground: 'transparent',
+    clusterBkg: 'transparent'
+  };
+  try {
+    const mermaid = (await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')).default;
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: 'base',
+      themeVariables: vars,
+      flowchart: { curve: 'basis', nodeSpacing: 34, rankSpacing: 46, useMaxWidth: true, htmlLabels: true }
+    });
+    await mermaid.run({ querySelector: '.mermaid' });
+    window.__diagramReady = true;
+  } catch (e) {
+    document.getElementById('err').style.display = 'block';
+    document.getElementById('err').textContent = '图渲染失败（可能无外网/CDN 被拦）：' + e.message + '\n代码见同目录 requirements.md';
+  }
+</script>
+</body>
+</html>

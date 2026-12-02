@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f7">
+<title>字阶 · 写作辅助站（界面原型）</title>
+<style>
+:root{
+  --bg:#faf9f7; --panel:#ffffff; --ink:#1b1b1d; --sub:#6b6b75; --faint:#9a9aa4;
+  --line:#e7e4df; --line-2:#f0ede8;
+  --accent:#2f6b4f; --accent-ink:#24553e; --accent-soft:#e9f2ec;
+  --warn:#a8541a; --warn-soft:#fdf2e4; --danger:#b42318; --danger-soft:#fdeceb;
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(28,28,30,.04), 0 8px 24px -12px rgba(28,28,30,.12);
+  --pad:clamp(16px,4vw,32px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141416; --panel:#1c1c1f; --ink:#ececef; --sub:#a0a0aa; --faint:#74747e;
+    --line:#2c2c31; --line-2:#242428; --accent:#5cae86; --accent-ink:#7ec4a1; --accent-soft:#1e2c26;
+    --warn:#e0a05a; --warn-soft:#2e2419; --danger:#f0837c; --danger-soft:#2e1d1c;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+button:disabled{cursor:not-allowed;opacity:.5}
+input,textarea,select{font:inherit;color:inherit}
+a{color:var(--accent-ink)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- 顶栏 ---------- */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:17px;letter-spacing:.02em}
+.brand small{font-size:11px;font-weight:500;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.nav button{padding:8px 12px;border-radius:9px;font-size:14.5px;color:var(--sub)}
+.nav button:hover{background:var(--line-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#c7d9cd,#8fb8a1);
+  display:grid;place-items:center;font-size:12px;font-weight:700;color:#25402f;margin-left:6px}
+.burger{display:none;margin-left:auto;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+  align-items:center;justify-content:center}
+.burger span{display:block;width:16px;height:1.6px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:var(--ink)}
+.burger span::before{top:-5px}.burger span::after{top:5px}
+@media (max-width:760px){
+  .burger{display:flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:60px;flex-direction:column;align-items:stretch;
+    gap:4px;padding:10px var(--pad) 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav button{padding:12px;text-align:left;font-size:16px}
+  .avatar{margin-left:auto}
+}
+
+/* ---------- 通用 ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.sec{padding:clamp(28px,6vw,56px) 0}
+.sec-t{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sec-t h2{font-size:clamp(19px,3.4vw,24px)}
+.sub{color:var(--sub);font-size:14.5px}
+.tiny{font-size:12.5px;color:var(--faint)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;
+  border-radius:11px;font-size:15px;font-weight:600;transition:.15s;border:1px solid transparent}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent-ink)}
+.btn-s{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.btn-s:hover{border-color:var(--faint);background:var(--line-2)}
+.btn-g{background:transparent;color:var(--sub);padding:8px 12px;font-weight:500}
+.btn-g:hover{background:var(--line-2);color:var(--ink)}
+.btn-d{background:var(--danger-soft);color:var(--danger);border-color:color-mix(in srgb,var(--danger) 25%,transparent)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:12px;font-weight:600;background:var(--line-2);color:var(--sub);white-space:nowrap}
+.badge.g{background:var(--accent-soft);color:var(--accent-ink)}
+.badge.w{background:var(--warn-soft);color:var(--warn)}
+.flag{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--radius-sm);
+  font-size:14px;line-height:1.5}
+.flag.w{background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 20%,transparent)}
+.flag.i{background:var(--accent-soft);color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 18%,transparent)}
+.flag b{font-weight:650}
+.main{padding-bottom:80px}
+.hide{display:none !important}
+
+/* ---------- 首页 ---------- */
+.hero{padding:clamp(36px,8vw,72px) 0 clamp(24px,5vw,40px)}
+.hero h1{font-size:clamp(25px,5.4vw,40px);letter-spacing:-.025em}
+.hero .sub{margin-top:10px;font-size:clamp(14px,2.6vw,16.5px);max-width:36em}
+.editor{margin-top:22px;padding:clamp(14px,3vw,20px);border-radius:18px}
+.editor textarea{width:100%;min-height:104px;resize:vertical;border:none;outline:none;background:transparent;
+  font-size:clamp(15px,2.6vw,17px);line-height:1.7}
+.editor textarea::placeholder{color:var(--faint)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{padding:6px 11px;border-radius:999px;background:var(--line-2);color:var(--sub);font-size:13px;border:1px solid transparent}
+.chip:hover{border-color:var(--faint);color:var(--ink)}
+.editor-foot{display:flex;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2);flex-wrap:wrap}
+.editor-foot .sp{flex:1}
+@media (max-width:560px){
+  .editor-foot .btn{width:100%}
+  .editor-foot .sp{display:none}
+  .editor textarea,.edit,textarea.edit{resize:none}
+}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.work{padding:16px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);
+  transition:.15s;position:relative}
+.work:hover{border-color:var(--faint);transform:translateY(-1px);box-shadow:var(--shadow)}
+.work h4{font-size:15.5px;margin-bottom:8px;padding-right:22px}
+.prog{height:4px;border-radius:99px;background:var(--line-2);margin:12px 0 8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.dots{position:absolute;top:12px;right:10px;width:26px;height:26px;border-radius:8px;color:var(--faint)}
+.dots:hover{background:var(--line-2);color:var(--ink)}
+.howto{margin-top:32px;padding:20px;border-radius:var(--radius);border:1px dashed var(--line)}
+.steps3{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:14px}
+.steps3 div{font-size:14px;color:var(--sub)}
+.steps3 b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+
+/* ---------- 工作台 ---------- */
+.stepper{display:flex;gap:6px;overflow-x:auto;padding:14px 0 0;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.step{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;white-space:nowrap;
+  font-size:13.5px;color:var(--faint);border:1px solid transparent}
+.step i{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;
+  background:var(--line-2);color:var(--faint);font-style:normal}
+.step.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600;border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
+.step.on i{background:var(--accent);color:#fff}
+.step.done{color:var(--sub)}
+.step.done i{background:var(--accent-soft);color:var(--accent-ink)}
+.panel{margin-top:16px;padding:clamp(16px,3.5vw,28px);border-radius:var(--radius);background:var(--panel);
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+.panel>h3{font-size:clamp(17px,3vw,20px);margin-bottom:6px}
+.panel .lead{font-size:14.5px;color:var(--sub);margin-bottom:20px}
+.footbar{position:sticky;bottom:0;z-index:20;margin-top:18px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.footbar .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.footbar .sp{flex:1}
+@media (max-width:560px){.footbar .btn{flex:1}.footbar .sp{display:none}}
+
+/* 上传区 */
+.drop{border:1.5px dashed var(--line);border-radius:var(--radius);padding:clamp(20px,5vw,34px);
+  text-align:center;background:var(--line-2);transition:.15s}
+.drop:hover{border-color:var(--accent);background:var(--accent-soft)}
+.drop .big{font-size:15px;font-weight:600;margin-bottom:4px}
+.files{display:grid;gap:10px;margin-top:14px}
+.file{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel)}
+.file .fi{width:32px;height:32px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);
+  display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.file .meta{flex:1;min-width:0}
+.file .meta b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file.err{border-color:color-mix(in srgb,var(--danger) 40%,transparent);background:var(--danger-soft)}
+.file.err .fi{background:transparent;color:var(--danger)}
+
+/* 灵感卡片 */
+.ideas{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.idea{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+  display:flex;flex-direction:column;gap:10px;transition:.15s}
+.idea:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.idea h4{font-size:16px}
+.idea .ang{font-size:13.5px;color:var(--accent-ink);background:var(--accent-soft);padding:7px 10px;border-radius:8px}
+.idea .hook{font-size:13.5px;color:var(--sub);font-style:italic;border-left:2px solid var(--line);padding-left:10px}
+.idea .risk{font-size:12.5px;color:var(--warn)}
+.idea .btn{margin-top:auto}
+
+/* 选项卡 */
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);
+  border-radius:var(--radius-sm);cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--faint)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt .rd{width:18px;height:18px;border-radius:50%;border:1.6px solid var(--faint);flex:none;margin-top:2px}
+.opt.sel .rd{border-color:var(--accent);box-shadow:inset 0 0 0 4px var(--accent-soft);background:var(--accent)}
+.opt b{font-size:14.5px}
+.opt .why{font-size:13px;color:var(--sub);margin-top:2px}
+
+/* 提示词展示 */
+.kv{display:grid;gap:12px}
+.kv .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:5px}
+.kv .v{font-size:14.5px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th,table.t td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.t th{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+table.t tr:last-child td{border-bottom:none}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.promptbox{font-size:14px;line-height:1.75;padding:16px;border-radius:var(--radius-sm);
+  background:var(--line-2);border:1px solid var(--line);white-space:pre-wrap}
+ul.tight{margin:0;padding-left:18px;font-size:14.5px}
+ul.tight li{margin-bottom:4px}
+
+/* 正文 */
+.draft-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 240px}
+@media (max-width:860px){.draft-grid{grid-template-columns:1fr}}
+.article{font-size:16.5px;line-height:1.95;letter-spacing:.01em}
+.article p{margin:0 0 1.1em;text-indent:2em}
+.article h4{font-size:19px;margin:1.6em 0 .8em;text-indent:0}
+.side{position:sticky;top:76px;align-self:start;display:grid;gap:8px}
+@media (max-width:860px){.side{position:static}}
+.vrow{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;background:var(--panel)}
+.vrow.cur{border-color:var(--accent);background:var(--accent-soft)}
+textarea.edit{width:100%;min-height:64px;padding:11px;border-radius:var(--radius-sm);border:1px solid var(--line);
+  background:var(--panel);font-size:14px;resize:vertical;outline:none}
+textarea.edit:focus{border-color:var(--accent)}
+
+/* ---------- 设置 ---------- */
+.set-grid{display:grid;gap:24px;grid-template-columns:186px minmax(0,1fr);align-items:start}
+@media (max-width:800px){.set-grid{grid-template-columns:1fr}}
+.side-tabs{display:grid;gap:3px;position:sticky;top:76px}
+@media (max-width:800px){
+  .side-tabs{position:static;grid-template-columns:repeat(4,1fr);gap:6px;overflow-x:auto}
+  .side-tabs button{padding:9px 4px;font-size:13px;text-align:center;border:1px solid var(--line)}
+  .side-tabs button.on{border-color:var(--accent)}
+}
+.side-tabs button{padding:10px 12px;border-radius:9px;text-align:left;font-size:14.5px;color:var(--sub)}
+.side-tabs button:hover{background:var(--line-2);color:var(--ink)}
+.side-tabs button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:650}
+.form{display:grid;gap:14px}
+.frow{display:grid;gap:6px}
+.frow label{font-size:13px;font-weight:650;color:var(--sub)}
+.frow input,.frow select{padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);outline:none;width:100%}
+.frow input:focus,.frow select:focus{border-color:var(--accent)}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.prov{padding:14px;border:1px solid var(--line);border-radius:var(--radius-sm);display:grid;gap:9px;background:var(--panel)}
+.prov .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prov .h b{font-size:15px}
+.prov .l{font-size:12.5px;color:var(--sub);word-break:break-all}
+.danger-zone{border:1px solid color-mix(in srgb,var(--danger) 30%,transparent);border-radius:var(--radius-sm);padding:14px;background:var(--danger-soft)}
+.rng{display:flex;align-items:center;gap:12px}
+.rng input[type=range]{flex:1;accent-color:var(--accent)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.sw:last-child{border-bottom:none}
+.tgl{width:44px;height:26px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:.2s}
+.tgl b{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s;display:block}
+.tgl.on{background:var(--accent)}
+.tgl.on b{left:21px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;
+  opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:calc(100vw - 40px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* demo bar */
+.demo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--faint);
+  padding:10px 0;border-bottom:1px solid var(--line-2);margin-bottom:4px}
+.demo select{padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--panel);font-size:12.5px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">字阶 <small>zì jiē</small></div>
+    <button class="burger" id="burger" aria-label="菜单"><span></span></button>
+    <nav class="nav" id="nav">
+      <button data-go="home" class="on">首页</button>
+      <button data-go="studio">工作台</button>
+      <button data-go="works">作品库</button>
+      <button data-go="settings">设置</button>
+      <div class="avatar">Z</div>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- ============ 首页 ============ -->
+<section class="wrap" id="v-home">
+  <div class="demo">
+    <span>演示状态：</span>
+    <select id="stateDemo">
+      <option value="ok">正常（已登录 · 已配 Key · 有历史）</option>
+      <option value="nokey">未配置模型服务商</option>
+      <option value="nologin">未登录</option>
+      <option value="empty">无历史作品</option>
+    </select>
+    <span class="tiny">← 切换看四种空状态，任一白屏都算不合格</span>
+  </div>
+
+  <div id="flag-key" class="flag w hide" style="margin-top:14px">
+    <b>!</b><div>还没配置模型服务商，先去配一家。<a href="#" data-go="settings">去设置 →</a></div>
+  </div>
+
+  <div class="hero">
+    <h1>你今天想写点什么？</h1>
+    <p class="sub">随便说一句，模糊也行。剩下的交给它：给方向、定体裁、学你的文风，写完再问你要不要重来。</p>
+
+    <div class="card editor">
+      <textarea id="seed" placeholder="比如：楼下那家开了二十年的修表铺，下个月就关门了"></textarea>
+      <div class="chips">
+        <button class="chip">修表铺关门了</button>
+        <button class="chip">我妈的记账本</button>
+        <button class="chip">县城书店最后一天</button>
+      </div>
+      <div class="editor-foot">
+        <button class="btn btn-p" id="startBtn">开始创作</button>
+        <button class="btn btn-s" id="autoBtn">我没想法，帮我发挥</button>
+        <div class="sp"></div>
+        <span class="tiny">不会保存未登录状态下的内容</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-top:8px">
+    <div class="sec-t"><h2>最近创作</h2><span class="tiny" id="recentCount">6 个</span></div>
+    <div class="grid" id="recentGrid" style="margin-top:14px">
+      <div class="work"><button class="dots">⋯</button><h4>修表铺关门了</h4>
+        <span class="badge">写作提示词</span><div class="prog"><i style="width:60%"></i></div>
+        <div class="tiny">2 分钟前 · 第 3 步 / 共 5 步</div></div>
+      <div class="work"><button class="dots">⋯</button><h4>县城书店的最后一天</h4>
+        <span class="badge g">已定稿</span><div class="prog"><i style="width:100%"></i></div>
+        <div class="tiny">1 小时前 · 共 4 个版本</div></div>
+      <div class="work"><button class="dots">⋯</button><h4>我妈的记账本</h4>
+        <span class="badge">写作中</span><div class="prog"><i style="width:80%"></i></div>
+        <div class="tiny">昨天 · v2 待确认</div></div>
+      <div class="work"><button class="dots">⋯</button><h4>面试没去成那天</h4>
+        <span class="badge">灵感方向</span><div class="prog"><i style="width:40%"></i></div>
+        <div class="tiny">2 天前 · 已换过 2 批方向</div></div>
+      <div class="work"><button class="dots">⋯</button><h4>二十年的豆浆摊</h4>
+        <span class="badge">想法</span><div class="prog"><i style="width:20%"></i></div>
+        <div class="tiny">3 天前 · 只有一句想法</div></div>
+      <div class="work"><button class="dots">⋯</button><h4>老同学群里的红白事</h4>
+        <span class="badge g">已定稿</span><div class="prog"><i style="width:100%"></i></div>
+        <div class="tiny">上周 · 已导出 MD</div></div>
+    </div>
+    <div class="card hide" id="recentEmpty" style="padding:36px;text-align:center;margin-top:14px">
+      <p style="font-size:15px;color:var(--sub)">还没有作品。从上面一句话开始，或者点「帮我发挥」。</p>
+      <button class="btn btn-s" style="margin-top:14px" data-go="studio">新建创作</button>
+    </div>
+  </div>
+
+  <div class="howto">
+    <b style="font-size:14px">怎么用</b>
+    <div class="steps3">
+      <div><b>① 给个想法</b>没有也行，它能自己找切面</div>
+      <div><b>② 挑一个方向</b>一次给 3–5 个，不满意换一批</div>
+      <div><b>③ 出稿或重来</b>每次生成都会问你要不要再来一版</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工作台 ============ -->
+<section class="wrap hide" id="v-studio">
+  <div class="stepper" id="stepper">
+    <div class="step on" data-s="1"><i>1</i>想法</div>
+    <div class="step" data-s="2"><i>2</i>素材</div>
+    <div class="step" data-s="3"><i>3</i>灵感</div>
+    <div class="step" data-s="4"><i>4</i>体裁</div>
+    <div class="step" data-s="5"><i>5</i>写作提示词</div>
+    <div class="step" data-s="6"><i>6</i>文风</div>
+    <div class="step" data-s="7"><i>7</i>正文</div>
+  </div>
+
+  <!-- 1 想法 -->
+  <div class="panel" data-panel="1">
+    <h3>先说说你想写什么</h3>
+    <p class="lead">一句就够了。不完整、没想清、只是一个画面，都可以。</p>
+    <textarea class="edit" style="min-height:96px" id="seed2">楼下那家开了二十年的修表铺，下个月就关门了。</textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-g" id="noIdea">我没有想法，让它自己发挥</button>
+    </div>
+  </div>
+
+  <!-- 2 素材 -->
+  <div class="panel hide" data-panel="2">
+    <h3>要不要加素材？</h3>
+    <p class="lead">素材由你自己上传，只用于这次分析。系统不会自动翻你的历史文件。</p>
+    <div class="drop">
+      <div class="big">把素材拖进来，或点击选择文件</div>
+      <div class="tiny">支持 txt / md / docx / pdf，单个 ≤20MB，一次最多 5 个</div>
+      <button class="btn btn-s" style="margin-top:14px" id="pickFile">选择文件</button>
+      <button class="btn btn-g" id="pasteMode">或粘贴文本</button>
+    </div>
+    <div class="files" id="files">
+      <div class="file">
+        <div class="fi">PDF</div>
+        <div class="meta"><b>修表铺访谈记录.pdf</b><span class="tiny">12,400 字 · 已抽取 8,000 字用于分析</span></div>
+        <button class="btn-g tiny" data-del>移除</button>
+      </div>
+      <div class="file">
+        <div class="fi">MD</div>
+        <div class="meta"><b>旧照片说明.md</b><span class="tiny">860 字 · 全文使用</span></div>
+        <button class="btn-g tiny" data-del>移除</button>
+      </div>
+    </div>
+    <div class="flag i" style="margin-top:14px">这份素材不会出现在第 6 步的文风样本里，两处互不共用。</div>
+  </div>
+
+  <!-- 3 灵感 -->
+  <div class="panel hide" data-panel="3">
+    <h3>挑了 3 个方向</h3>
+    <p class="lead">都避开"时代眼泪"的套路。不满意可以换一批，它会记住已经给过你哪些。</p>
+    <div class="ideas">
+      <div class="idea">
+        <h4>他把最后一块表修完了</h4>
+        <p style="font-size:13.5px;color:var(--sub)">不写关门这件事，只写关门前最后一位客人取表的那十分钟。</p>
+        <div class="ang">以"交付"结尾收束二十年，而不是以"告别"</div>
+        <div class="hook">"这块表我带了三十七年，他修了三次。"</div>
+        <div class="risk">风险：容易写成温情短片，缺一个让人愣住的具体细节</div>
+        <button class="btn btn-p" data-pick>就写这个</button>
+      </div>
+      <div class="idea">
+        <h4>一抽屉没人来取的表</h4>
+        <p style="font-size:13.5px;color:var(--sub)">写他留下的几十张取表单，和那些再也没出现的人。</p>
+        <div class="ang">用"未取件"清单做结构骨架，一条一个人</div>
+        <div class="hook">"取表单上最早的一张，是 1998 年 3 月。"</div>
+        <div class="risk">风险：清单式结构容易散，需要一条暗线串起来</div>
+        <button class="btn btn-p" data-pick>就写这个</button>
+      </div>
+      <div class="idea">
+        <h4>我学会了换电池</h4>
+        <p style="font-size:13.5px;color:var(--sub)">以一个每周去换电池的普通顾客视角，写这条街的二十年。</p>
+        <div class="ang">用重复的小动作（换电池）标记时间流逝</div>
+        <div class="hook">"我第一次去，是大学报到那天，表停了。"</div>
+        <div class="risk">风险：第一人称容易变成自我抒情，主角要压到最低</div>
+        <button class="btn btn-p" data-pick>就写这个</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 体裁 -->
+  <div class="panel hide" data-panel="4">
+    <h3>用什么文体，写多长？</h3>
+    <p class="lead">根据当前方向推荐了 3 组，也可以自己定。</p>
+    <div class="opts" id="opts">
+      <div class="opt sel"><div class="rd"></div><div><b>人物特写 · 约 1200 字</b>
+        <div class="why">这个方向靠细节撑，1200 字刚好放得下一件事和一个人。</div></div></div>
+      <div class="opt"><div class="rd"></div><div><b>散文 · 约 800 字</b>
+        <div class="why">如果想让情绪更浓、叙事更淡，选这个。</div></div></div>
+      <div class="opt"><div class="rd"></div><div><b>短篇小说 · 约 2000 字</b>
+        <div class="why">想加一个虚构人物和转折，篇幅要留出来。</div></div></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <span class="tiny">自定义：</span>
+      <input class="edit" style="min-height:auto;width:120px;padding:8px 10px" placeholder="文体">
+      <input class="edit" style="min-height:auto;width:100px;padding:8px 10px" placeholder="字数">
+    </div>
+  </div>
+
+  <!-- 5 写作提示词 -->
+  <div class="panel hide" data-panel="5">
+    <h3>写作提示词（管"写什么"）</h3>
+    <p class="lead">可以直接改。改完点满意才开写。</p>
+    <div class="kv">
+      <div><div class="k">候选标题</div><div class="v">最后一块表 / 取表单 / 换电池的人</div></div>
+      <div><div class="k">核心表达</div><div class="v">一个人的手艺消失时，先消失的是他和客人之间那套不用解释的默契。</div></div>
+      <div><div class="k">分段骨架</div>
+        <div class="scroll-x"><table class="t">
+          <tr><th>段</th><th>要完成的任务</th><th>字数</th></tr>
+          <tr><td>1 开局</td><td>他来取表，店主正在收拾工具</td><td>220</td></tr>
+          <tr><td>2 回顾</td><td>这块表被修过三次，每次都是同一个毛病</td><td>300</td></tr>
+          <tr><td>3 交易</td><td>不收钱，只把工具送给他</td><td>260</td></tr>
+          <tr><td>4 收束</td><td>他把表戴上，走出门，回头看了一眼门牌</td><td>220</td></tr>
+        </table></div>
+      </div>
+      <div><div class="k">必须包含</div><ul class="tight">
+        <li>门店的位置与门牌号（具体到街道）</li>
+        <li>"三十七年"这个具体数字</li>
+        <li>一个不合时宜的声音细节（如收音机、电钻）</li>
+      </ul></div>
+      <div><div class="k">必须避免</div><ul class="tight">
+        <li>"时代的眼泪""最后的守艺人"这类现成表达</li>
+        <li>结尾抒情升华、点明主题</li>
+      </ul></div>
+      <div><div class="k">硬约束</div><div class="v">人物特写 · 第一人称 · 过去时 · 1200 字（±10%）</div></div>
+    </div>
+    <div class="frow" style="margin-top:16px">
+      <label>微调这一句（可选）</label>
+      <textarea class="edit" placeholder="比如：第 3 段不要写成煽情，把礼物写得更随意一点"></textarea>
+    </div>
+  </div>
+
+  <!-- 6 文风 -->
+  <div class="panel hide" data-panel="6">
+    <h3>要用你自己的文风写吗？</h3>
+    <p class="lead">传一篇你以前写的，它会把"怎么写"抽出来，不动"写什么"。</p>
+    <div class="two">
+      <div class="opt sel" data-style="up"><div class="rd"></div><div>
+        <b>上传我自己的作品</b>
+        <div class="why">分析句长、节奏、人称、用词、标点习惯，生成文风提示词。</div>
+      </div></div>
+      <div class="opt" data-style="skip"><div class="rd"></div><div>
+        <b>跳过，直接写</b>
+        <div class="why">用模型默认语感。适合只想要内容的时候。</div>
+      </div></div>
+    </div>
+    <div class="drop" style="margin-top:14px">
+      <div class="big">拖一份作品进来</div>
+      <div class="tiny">建议 1500 字以上，才能看出你的句法习惯</div>
+    </div>
+    <div class="flag i" style="margin-top:14px">这里是<b>独立上传</b>，与第 2 步的灵感素材不通不共用。</div>
+  </div>
+
+  <!-- 7 文风提示词 -->
+  <div class="panel hide" data-panel="7">
+    <h3>文风提示词（管"怎么写"）</h3>
+    <p class="lead">只描述写法，不涉及题材。可以改。</p>
+    <div class="scroll-x"><table class="t">
+      <tr><th>维度</th><th>从你的文本里读到的</th></tr>
+      <tr><td>句长</td><td>短句为主，平均 14 字；每 3–4 句插一个长句喘息</td></tr>
+      <tr><td>节奏</td><td>叙述平推，不做情绪铺垫；重点靠单独成段的短句砸下来</td></tr>
+      <tr><td>人称</td><td>第一人称"我"，但"我"很少做主语</td></tr>
+      <tr><td>用词</td><td>具体名词多（铁皮、蓝布、玻璃胶），几乎不用形容词叠加</td></tr>
+      <tr><td>修辞</td><td>极少比喻；用重复代替排比</td></tr>
+      <tr><td>标点</td><td>破折号多，括号多；不滥用感叹号</td></tr>
+      <tr><td>禁忌</td><td>不写"仿佛""宛如"；不用"不禁"</td></tr>
+    </table></div>
+    <div class="kv" style="margin-top:18px">
+      <div><div class="k">生成的文风提示词</div>
+        <div class="promptbox">在不违反给定体裁、人称与篇幅要求的前提下：短句为主，平均 14 字左右，每 3–4 句可用一个长句松开节奏。少用形容词与比喻，优先具体名词。避免"仿佛、宛如、不禁"这类词。情绪不作铺垫，用单独成段的短句落地。破折号与括号可多用，感叹号慎用。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footbar" id="footbar">
+    <div class="wrap in">
+      <button class="btn btn-s" id="prevBtn">上一步</button>
+      <div class="sp"></div>
+      <span class="tiny" id="stepHint">第 1 步 / 共 7 步</span>
+      <div class="sp"></div>
+      <button class="btn btn-s" id="rejectBtn">不满意，重来</button>
+      <button class="btn btn-p" id="nextBtn">满意，下一步</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 正文 ============ -->
+<section class="wrap hide" id="v-draft">
+  <div class="row" style="padding:18px 0 6px">
+    <span class="badge g">v3 · 人物特写 · 1,186 字</span>
+    <span class="tiny">用了你的文风提示词 · DeepSeek 正文 · 用时 42s</span>
+  </div>
+  <div class="draft-grid" style="margin-top:8px">
+    <div class="panel">
+      <div class="article">
+        <h4>最后一块表</h4>
+        <p>他把表放在柜台上，说这块表我带了三十七年，你修了三次。店主没抬头，正在把螺丝刀一支支插回布卷里，插得很慢。</p>
+        <p>铺子在城南老街 17 号，门框比人矮一点，进门要低一下头。玻璃柜里躺着二十几块别人的表，等主人来取——有的等了两年，有的等了十年。</p>
+        <p>"哪三次？"他问。店主想了想，说第一次是进水，第二次是摔了，第三次——他停了一下——你儿子满月那天。</p>
+      </div>
+      <div class="frow" style="margin-top:20px">
+        <label>不满意？说一句哪里不对（可跳过）</label>
+        <textarea class="edit" placeholder="比如：第 2 段太抒情了，我想更冷一点"></textarea>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-g">太抽象</button>
+        <button class="btn btn-g">语气不对</button>
+        <button class="btn btn-g">结构乱</button>
+        <button class="btn btn-g">太AI味</button>
+      </div>
+    </div>
+    <div class="side">
+      <button class="btn btn-p">保存为定稿</button>
+      <button class="btn btn-s" id="regen">不满意，重生</button>
+      <div class="vrow cur"><span class="badge g">当前</span> v3 · 42s</div>
+      <div class="vrow">v2 · 收藏抽屉版</div>
+      <div class="vrow">v1 · 初见</div>
+      <button class="btn btn-s">导出 Markdown</button>
+      <button class="btn btn-s">导出 TXT</button>
+      <button class="btn btn-g" data-go="studio">← 回到工作台</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 作品库 ============ -->
+<section class="wrap hide" id="v-works">
+  <div class="sec" style="padding-top:26px">
+    <div class="sec-t"><h2>作品库</h2><span class="tiny">你自己上传过的文本，只作存档，不会被自动引用</span></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="work"><h4>修表铺访谈记录.pdf</h4><span class="badge">灵感素材</span><div class="tiny" style="margin-top:8px">12,400 字 · 3 天前 · 修表铺关门了</div></div>
+      <div class="work"><h4>旧照片说明.md</h4><span class="badge">灵感素材</span><div class="tiny" style="margin-top:8px">860 字 · 3 天前 · 修表铺关门了</div></div>
+      <div class="work"><h4>去年写的三篇随笔.docx</h4><span class="badge g">文风样本</span><div class="tiny" style="margin-top:8px">6,200 字 · 1 周前 · 我妈的记账本</div></div>
+      <div class="work"><h4>县城书店.docx</h4><span class="badge g">文风样本</span><div class="tiny" style="margin-top:8px">4,100 字 · 2 周前 · 县城书店的最后一天</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 设置 ============ -->
+<section class="wrap hide" id="v-settings">
+  <div class="sec" style="padding-top:26px">
+    <h2>设置</h2>
+    <p class="sub" style="margin-top:6px">改动即时生效，不需要保存。</p>
+    <div class="set-grid" style="margin-top:22px">
+      <div class="side-tabs" id="setTabs">
+        <button class="on" data-tab="prov">模型服务商</button>
+        <button data-tab="acc">账号</button>
+        <button data-tab="pref">写作偏好</button>
+        <button data-tab="data">数据</button>
+      </div>
+
+      <!-- 服务商 -->
+      <div data-tabp="prov" class="card" style="padding:clamp(16px,3vw,24px)">
+        <h3 style="font-size:17px">模型服务商</h3>
+        <p class="sub" style="margin:6px 0 18px">Key 加密存储，任何接口都不回显完整 Key。</p>
+
+        <div style="display:grid;gap:12px">
+          <div class="prov">
+            <div class="h"><b>DeepSeek 官方</b><span class="badge g">默认</span></div>
+            <div class="l">https://api.deepseek.com/v1 · deepseek-chat · sk-••••••a91f</div>
+            <div class="row">
+              <button class="btn btn-s" data-test>测试连接</button>
+              <button class="btn btn-g">拉取模型</button>
+              <button class="btn btn-g">编辑</button>
+              <button class="btn btn-g" style="color:var(--danger)">删除</button>
+              <span class="tiny" id="testResult"></span>
+            </div>
+          </div>
+          <div class="prov">
+            <div class="h"><b>硅基流动</b></div>
+            <div class="l">https://api.siliconflow.cn/v1 · Qwen/Qwen2.5-72B · sk-••••••7c2e</div>
+            <div class="row">
+              <button class="btn btn-s" data-test>测试连接</button>
+              <button class="btn btn-g">设为默认</button>
+              <button class="btn btn-g">编辑</button>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-size:15px;margin:24px 0 12px">新增服务商</h4>
+        <div class="form">
+          <div class="two">
+            <div class="frow"><label>名称</label><input placeholder="比如：中转站A"></div>
+            <div class="frow"><label>模型</label><input placeholder="deepseek-chat"></div>
+          </div>
+          <div class="frow"><label>Base URL</label><input placeholder="https://api.deepseek.com/v1"></div>
+          <div class="frow"><label>API Key</label><input type="password" placeholder="sk-..."></div>
+          <div class="row"><button class="btn btn-p">保存并测试</button><span class="tiny">测试会发一个 1 token 的请求</span></div>
+        </div>
+
+        <h4 style="font-size:15px;margin:26px 0 4px">任务级模型分配</h4>
+        <p class="sub" style="margin-bottom:12px">不同任务可以用不同的服务商：灵感用便宜的，正文用强的。</p>
+        <div class="scroll-x">
+          <table class="t">
+            <tr><th>任务</th><th>使用</th></tr>
+            <tr><td>灵感方向</td><td><select><option>硅基流动 · Qwen2.5-72B</option><option>DeepSeek 官方</option></select></td></tr>
+            <tr><td>文体推荐</td><td><select><option>硅基流动 · Qwen2.5-72B</option><option>DeepSeek 官方</option></select></td></tr>
+            <tr><td>写作提示词</td><td><select><option>DeepSeek 官方</option><option>硅基流动</option></select></td></tr>
+            <tr><td>文风分析</td><td><select><option>DeepSeek 官方</option><option>硅基流动</option></select></td></tr>
+            <tr><td>正文生成</td><td><select><option>DeepSeek 官方 · deepseek-chat</option><option>硅基流动</option></select></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 账号 -->
+      <div data-tabp="acc" class="card hide" style="padding:clamp(16px,3vw,24px)">
+        <h3 style="font-size:17px">账号</h3>
+        <div class="form" style="margin-top:18px">
+          <div class="frow"><label>邮箱</label><input value="you@example.com"></div>
+          <div class="two">
+            <div class="frow"><label>当前密码</label><input type="password" placeholder="••••••"></div>
+            <div class="frow"><label>新密码</label><input type="password" placeholder="至少 8 位"></div>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+          <div class="prov"><div class="l">注册时间</div><b>2025-11-02</b></div>
+          <div class="prov"><div class="l">作品数</div><b>4</b></div>
+          <div class="prov"><div class="l">会话数</div><b>6</b></div>
+          <div class="prov"><div class="l">生成版本</div><b>14</b></div>
+        </div>
+        <div class="danger-zone" style="margin-top:24px">
+          <b style="font-size:14.5px;color:var(--danger)">危险区</b>
+          <p class="tiny" style="margin:6px 0 12px">注销会删除全部作品、会话与所有历史版本，不可恢复。</p>
+          <button class="btn btn-d">注销账号</button>
+        </div>
+      </div>
+
+      <!-- 偏好 -->
+      <div data-tabp="pref" class="card hide" style="padding:clamp(16px,3vw,24px)">
+        <h3 style="font-size:17px">写作偏好</h3>
+        <div class="form" style="margin-top:18px">
+          <div class="two">
+            <div class="frow"><label>默认文体</label><select><option>人物特写</option><option>散文</option><option>短篇小说</option></select></div>
+            <div class="frow"><label>默认字数</label><select><option>1200</option><option>800</option><option>2000</option></select></div>
+          </div>
+          <div class="two">
+            <div class="frow"><label>默认人称</label><select><option>第一人称</option><option>第三人称</option></select></div>
+            <div class="frow"><label>灵感方向个数</label><select><option>4</option><option>3</option><option>5</option></select></div>
+          </div>
+        </div>
+        <div style="margin-top:22px">
+          <div class="sw"><div><b style="font-size:14.5px">每次询问是否上传文风样本</b>
+            <div class="tiny">关掉后默认跳过第 6 步</div></div><button class="tgl on" data-tgl><b></b></button></div>
+          <div class="sw"><div><b style="font-size:14.5px">长文自动分段生成</b>
+            <div class="tiny">超过 1500 字时按骨架逐段写，质量更稳</div></div><button class="tgl on" data-tgl><b></b></button></div>
+        </div>
+        <div style="margin-top:20px">
+          <label style="font-size:13px;font-weight:650;color:var(--sub)">生成风格</label>
+          <div class="rng" style="margin-top:8px">
+            <span class="tiny">更稳</span>
+            <input type="range" min="0.3" max="1.1" step="0.1" value="0.7" id="temp">
+            <span class="tiny">更放</span>
+            <b style="font-size:13px;min-width:2.4em;text-align:right" id="tempVal">0.7</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数据 -->
+      <div data-tabp="data" class="card hide" style="padding:clamp(16px,3vw,24px)">
+        <h3 style="font-size:17px">数据</h3>
+        <div style="display:grid;gap:10px;margin-top:18px">
+          <div class="prov"><div class="h"><b>导出全部数据</b></div>
+            <div class="l">JSON，含作品、会话与全部历史版本</div>
+            <div class="row"><button class="btn btn-s">导出</button></div></div>
+          <div class="prov"><div class="h"><b>导出全部文章</b></div>
+            <div class="l">打包成 Markdown，只含定稿</div>
+            <div class="row"><button class="btn btn-s">导出</button></div></div>
+        </div>
+        <div class="danger-zone" style="margin-top:22px">
+          <b style="font-size:14.5px;color:var(--danger)">清空数据</b>
+          <p class="tiny" style="margin:6px 0 12px">清空创作历史会删掉全部会话与版本，作品库保留。</p>
+          <div class="row"><button class="btn btn-d">清空创作历史</button><button class="btn btn-d">清空全部数据</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="toast"></div>
+
+<script>
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove('on'), 1900);
+}
+
+/* ---- 路由 ---- */
+function go(view){
+  $$('#v-home,#v-studio,#v-draft,#v-works,#v-settings').forEach(el=>el.classList.add('hide'));
+  const target = $('#v-' + view);
+  if (target) target.classList.remove('hide');
+  $$('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.go === view));
+  $('#nav').classList.remove('open');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (b){ e.preventDefault(); go(b.dataset.go); }
+});
+$('#burger').onclick = () => $('#nav').classList.toggle('open');
+
+/* ---- 首页 ---- */
+$$('.chip').forEach(c => c.onclick = () => { $('#seed').value = c.textContent; $('#seed').focus(); });
+$('#startBtn').onclick = () => {
+  $('#seed2').value = $('#seed').value.trim() || '楼下那家开了二十年的修表铺，下个月就关门了。';
+  go('studio'); setStep(1);
+};
+$('#autoBtn').onclick = () => { $('#seed2').value = ''; go('studio'); setStep(1);
+  toast('已进入工作台，没有想法就由它自己找切面'); };
+
+$('#stateDemo').onchange = e => {
+  const v = e.target.value;
+  $('#flag-key').classList.toggle('hide', v !== 'nokey');
+  $('#recentGrid').classList.toggle('hide', v === 'empty');
+  $('#recentEmpty').classList.toggle('hide', v !== 'empty');
+  $('#recentCount').textContent = v === 'empty' ? '0 个' : '6 个';
+  $('#startBtn').disabled = (v === 'nokey');
+  $('#autoBtn').disabled = (v === 'nokey');
+  if (v === 'nologin') toast('未登录：点开始会弹登录，登录后自动继续，输入不丢');
+  if (v === 'nokey') toast('未配置服务商：两个按钮都被禁用');
+};
+
+/* ---- 工作台 ---- */
+let step = 1;
+const TOTAL = 7;
+function setStep(n){
+  step = Math.max(1, Math.min(TOTAL, n));
+  $$('[data-panel]').forEach(p => p.classList.toggle('hide', +p.dataset.panel !== step));
+  $$('#stepper .step').forEach(s => {
+    const k = +s.dataset.s;
+    s.classList.toggle('on', k === step);
+    s.classList.toggle('done', k < step);
+  });
+  $('#stepHint').textContent = `第 ${step} 步 / 共 ${TOTAL} 步`;
+  $('#prevBtn').disabled = step === 1;
+  $('#nextBtn').textContent = step === 7 ? '生成正文' : '满意，下一步';
+  $('#rejectBtn').classList.toggle('hide', ![3,5,7].includes(step));
+  $('#rejectBtn').textContent = step === 3 ? '换一批' : '不满意，重来';
+  $('#stepper .step.on').scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'});
+}
+$('#nextBtn').onclick = () => {
+  if (step === 7){ go('draft'); toast('生成完成，这是 v3'); return; }
+  if (step === 3) toast('已锁定「他把最后一块表修完了」');
+  if (step === 5) toast('写作提示词已确认');
+  setStep(step + 1);
+};
+$('#prevBtn').onclick = () => setStep(step - 1);
+$('#rejectBtn').onclick = () => {
+  if (step === 3){ toast('已换一批：排除了前面 3 个方向的摘要'); return; }
+  toast('已记录意见，重新生成中…');
+};
+$('#noIdea').onclick = () => { $('#seed2').value = ''; toast('已切换为「让它自己发挥」'); };
+$('#pickFile').onclick = () => toast('原型演示：这里会打开文件选择器');
+$('#pasteMode').onclick = () => toast('原型演示：这里会打开粘贴文本框');
+$$('[data-del]').forEach(b => b.onclick = () => { b.closest('.file').remove(); toast('已移除'); });
+$$('[data-pick]').forEach(b => b.onclick = () => { setStep(4); toast('已选中方向'); });
+$$('#opts .opt').forEach(o => o.onclick = () => {
+  $$('#opts .opt').forEach(x => x.classList.remove('sel')); o.classList.add('sel');
+});
+$$('[data-style]').forEach(o => o.onclick = () => {
+  $$('[data-style]').forEach(x => x.classList.remove('sel')); o.classList.add('sel');
+});
+$('#regen').onclick = () => toast('已生成 v4，旧版本都留着了');
+
+/* ---- 设置 ---- */
+$$('#setTabs button').forEach(b => b.onclick = () => {
+  $$('#setTabs button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  $$('[data-tabp]').forEach(p => p.classList.toggle('hide', p.dataset.tabp !== b.dataset.tab));
+});
+$$('[data-test]').forEach(b => b.onclick = () => {
+  const out = b.parentElement.querySelector('#testResult');
+  b.textContent = '测试中…'; b.disabled = true;
+  setTimeout(() => {
+    b.textContent = '测试连接'; b.disabled = false;
+    if (out){ out.textContent = '✓ 可用 · 420ms'; out.style.color = 'var(--accent-ink)'; }
+    toast('连接正常，420ms');
+  }, 700);
+});
+$$('[data-tgl]').forEach(t => t.onclick = () => t.classList.toggle('on'));
+$('#temp').oninput = e => $('#tempVal').textContent = (+e.target.value).toFixed(1);
+
+setStep(1);
+</script>
+</body>
+</html>
